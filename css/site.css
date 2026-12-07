@@ -134,6 +134,7 @@
 .site-cards .vc-card__body > * { margin: 0; }
 .site-card-head { display: flex; align-items: flex-start; gap: var(--vc-space-4); }
 .site-card-head > .vc-icon { flex: none; margin-top: var(--vc-space-1); }
+.site-card-head > .site-card-img { flex: none; inline-size: 48px; block-size: 48px; object-fit: contain; }
 .site-card-head .vc-card__title { margin: 0; }
 .site-card-head .vc-card__meta { margin: var(--vc-space-1) 0 0; }
 .site-tags { margin: 0; padding: 0; list-style: none; }
@@ -189,3 +190,6 @@
   .site-cover .vc-claim { font-size: var(--vc-font-size-4xl); }
   .site-close h2 { font-size: var(--vc-font-size-5xl); }
 }
+
+/* Without scripts the theme button would do nothing, so it is hidden until vici.js marks the page. */
+:root:not(.vc-js) [data-vc-theme-toggle] { display: none; }

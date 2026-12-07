@@ -221,10 +221,10 @@
       var iconValue = isText(entry.icon) ? entry.icon.trim() : "";
       if (/^[a-z0-9-]+$/.test(iconValue)) {
         if (isViciIcon(iconValue)) item.viciIcon = iconValue;
-        else warn(where, 'icon "' + iconValue + '" is not one of Vici\'s icons', "the initial is shown instead");
+        else warn(where, 'icon "' + iconValue + '" is not one of Vici\'s icons', "the card shows no mark");
       } else {
         item.icon = localPath(iconValue);
-        if (!item.icon) warn(where, "icon should be a Vici icon name or a file in images/prototypes/", "the initial is shown instead");
+        if (!item.icon) warn(where, "icon should be a Vici icon name or a file in images/prototypes/", "the card shows no mark");
       }
     }
     if (Array.isArray(entry.tags)) {
@@ -339,6 +339,10 @@
      order in which the data file first names them; within a topic, the cards keep the file's order. */
   function renderWork(tbody, items) {
     tbody.textContent = "";
+    if (!items.length) {
+      tbody.appendChild(messageRow("New prototypes, demos and tech-showcases are on their way."));
+      return;
+    }
     var topics = [];
     var byTopic = {};
     items.forEach(function (item) {
@@ -520,6 +524,16 @@
     return note;
   }
 
+  // A one-cell row across the table, for when Exhibit 1 has no prototypes to show.
+  function messageRow(text) {
+    var row = document.createElement("tr");
+    var cell = document.createElement("td");
+    cell.colSpan = 2;
+    cell.textContent = text;
+    row.appendChild(cell);
+    return row;
+  }
+
   function setText(selector, text) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) { node.textContent = text; });
   }
@@ -535,6 +549,14 @@
       var workRows = document.getElementById("work-rows");
       if (workRows) renderWork(workRows, prototypes);
       setText('[data-count="prototypes"]', String(prototypes.length));
+      setText('[data-noun="prototypes"]', prototypes.length === 1
+        ? "prototype, demo or tech-showcase" : "prototypes, demos and tech-showcases");
+    } else {
+      var rows = document.getElementById("work-rows");
+      if (rows) {
+        rows.textContent = "";
+        rows.appendChild(messageRow("The list of prototypes could not be loaded."));
+      }
     }
 
     if (rawArticles) {
