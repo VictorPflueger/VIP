@@ -1,9 +1,10 @@
 # Victor Pflüger · personal website
 
-A static website with three pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0,
-Victor's own design system: merlot `#250010` with pastels, hexagons instead of circles, Bricolage
-Grotesque and Inter, and the Vertex logo. Every page ends with the "Built by" byline, and the site is
-written in British English.
+A static website with three pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0.0,
+Victor's own design system: white paper and merlot ink, a merlot band across the top, one rose highlighter
+on the point, Source Serif 4 for claims and headings, Source Sans 3 for everything else, square corners and
+hairline rules. The home page is Vici's landing starter filled in. Every page ends with the "Built by"
+byline, and the site is written in British English.
 
 No build step, no framework, no backend. It runs on GitHub Pages or any static host, and it also
 works when `index.html` is opened straight from disk. Live at
@@ -11,9 +12,9 @@ works when `index.html` is opened straight from disk. Live at
 
 | Page | File | Content |
 |---|---|---|
-| Home | `index.html` | Introduction with portrait, key figures, fields of work, career, education, CV and project overview to download, contact |
+| Home | `index.html` | The merlot cover with portrait, claim and two actions beside Exhibit 1 (every prototype by topic), key figures, what I work on, career, education and recognition, CV and project overview to download, contact |
 | Prototypes, demos & tech-showcases | `prototypes.html` | One card per prototype, demo or tech-showcase, from `data/prototypes.js`, in two parts: functional, then methodological |
-| Articles, events & features | `articles.html` | One entry per article, event or feature, from `data/articles.js` |
+| Articles, events & features | `articles.html` | One entry per article, event or feature, from `data/articles.js`, grouped by year |
 
 The two lists live in data files. Adding something means editing one file; the HTML stays as it is.
 
@@ -21,11 +22,13 @@ The two lists live in data files. Adding something means editing one file; the H
 
 ## Add a prototype, demo or tech-showcase
 
-1. Pick an icon from Vici's set (Vici's docs → Guidelines → Icons), for example `search`, `clock`
-   or `layers`. The card shows it in a hexagon cell in the colour of the kind. Without an icon, the
-   cell shows the name's first letter. A prototype's own picture also works: put it into
-   `images/prototypes/` (a square image of at least 128 px, subject in the middle) and give its
-   path instead; the card crops it to the same hexagon.
+1. Find the prototype's **page icon**: the Vici icon in its band or favicon, read from its own repository
+   (its `favicon.svg` names it, as in "Vici's search icon", and a prototype with page-icon tests fixes it
+   in `tests/lib/prototype.mjs`). The card shows the same icon, so the card and the prototype are
+   recognised as one. Where the prototype is still on Vici 1.x, write the icon's 2.0 name:
+   <!-- 1x-names -->Vici 2.0 renamed `hexagon` to `square`, `honeycomb` to `grid` and `globe-hex` to `globe`.<!-- /1x-names -->
+   Navigator's card therefore says `globe` and Sovereignty Assessment's `grid`. Vici's docs list every icon
+   under Guidelines → Icons.
 2. Open `data/prototypes.js`, copy one block from `{` to `},` and paste it where the card should
    appear in its part: the functional cards come first in the file, the methodological ones last,
    after their comment line. Within a part, the first block is the first card.
@@ -36,21 +39,25 @@ The two lists live in data files. Adding something means editing one file; the H
     name: "Rebate Hunter",                                   // card title (required)
     kind: "prototype",                                       // prototype, demo or showcase (default: prototype)
     group: "functional",                                     // functional or methodological (default: functional)
-    subtitle: "Procurement Rebate Hunter",                   // one line under the title
+    subtitle: "Procurement Rebate Hunter",                   // one line under the title, also in Exhibit 1
     description: "An AI agent that finds supplier rebates …", // one or two sentences (required)
     url: "https://victorpflueger.github.io/PROC-Rebate-Hunter/", // a click on the card opens this (required)
     code: "https://github.com/VictorPflueger/PROC-Rebate-Hunter", // "Source code" link
-    icon: "search",                                         // a Vici icon, or images/prototypes/…
-    tags: ["Agentic AI", "Procurement"],
+    icon: "search",                                         // the prototype's page icon, a Vici icon name
+    tags: ["Agentic AI", "Procurement"],                    // the last tag is the topic in Exhibit 1
     note: "Free simulation, no API key needed.",            // optional: a short practical note
   },
 ```
 
-4. Save and reload the page. The card appears, and the counter on the home page goes up.
+4. Save and reload the page. The card appears, the home page's Exhibit 1 lists it under its topic, and
+   the counters on the home page go up.
 
-The `kind` shows as the card's first tag (*Prototype*, *Demo* or *Tech-showcase*, in lilac, fjord
-or teal), colours the card's hexagon cell and sets the hint at the bottom of the card (*Open the
-prototype*, *Open the demo*, *Open the showcase*). With no entries at all, the page shows Vici's
+The `kind` is the card's first tag (*Prototype*, *Demo* or *Tech-showcase*, Vici's neutral tag, as a
+category takes no colour) and sets the hint at the bottom of the card (*Open the prototype*, *Open the
+demo*, *Open the showcase*). The icon stands on its own in the text colour, as Vici 2.0 sets no icon in
+a coloured shape. An unknown icon name logs a warning in the console and the card shows no icon. A
+prototype's own picture also works: put it into `images/prototypes/` (a square image, at least 96 px) and
+give its path instead; it is shown as it is, at 48 px. With no entries at all, the page shows Vici's
 empty state with a link to my GitHub profile.
 
 The `group` decides which part of the page the card sits in:
@@ -58,6 +65,13 @@ The `group` decides which part of the page the card sits in:
 *Methodological prototypes & tools* (`methodological`). Each part has its own heading, and a part
 without cards is left out. A link to `prototypes.html#methodological` leads straight to the
 methodological part.
+
+The last of the `tags` is the card's topic. Exhibit 1 on the home page groups the cards by it, in the
+order the file first names each topic.
+
+The card's words are the prototype's own, as its page and README write them, so they keep its short
+forms and product names (SWOT, PESTEL, API); the page marks them for Vici's short-form check with
+`data-vc-verbatim`.
 
 ## Add an article, event or feature
 
@@ -87,16 +101,19 @@ methodological part.
 next to the main one ("Also in German"), as on the Detecon interview.
 
 3. Save and reload. Events and talks dated today or later get an **Upcoming** status tag (Vici's
-   information tone with a clock icon), and the tile on the home page then shows the next one
+   information tone with a clock icon), and the key figure on the home page then shows the next one
    instead of the latest.
 
 **If an entry does not appear**, open the browser console (F12 → Console): it names the entry and
 the value that is missing or malformed, for example a `url` without `https://` or a date written as
 `18.03.2027`. A broken entry is skipped; the rest of the page keeps working.
 
+Write the data as the pages are written: British English, curly quotes (’ “ ”), no dashes as
+punctuation (the en dash only in ranges such as 2017–2020) and every number with its unit.
+
 ## Update the CV and project overview
 
-The home page's section *CV & project overview* offers five PDFs from `documents/`, one row each:
+The home page's part *Curriculum vitae & project overview* offers five PDFs from `documents/`, one row each:
 
 | File | Row on the page | Language |
 |---|---|---|
@@ -108,11 +125,11 @@ The home page's section *CV & project overview* offers five PDFs from `documents
 
 To update a document, replace its file in `documents/` with the new version under the same name.
 The link keeps working, and visitors save the file under that name. Each row in `index.html` states
-the file's language, page count and size (its bytes divided by 1,024, rounded, as browsers count
-kilobytes), so when a new version has other pages or another size, change its row too:
+the file's language, page count and size (its bytes divided by 1,024, rounded, in kB), so when a new
+version has other pages or another size, change its row too:
 
 ```html
-<li><a class="vc-list-item" href="documents/Victor_Pflueger_CV.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV</span><span>English · PDF · 2 pages · 88&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+<li><a class="vc-list-item" href="documents/Victor_Pflueger_CV.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV</span><span>English · PDF · 2 pages · 88&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
 ```
 
 For another document, put the PDF into `documents/`, copy a row and change the file name, the title
@@ -124,12 +141,11 @@ screen readers what the link does, because the download icon is hidden from them
 
 ## Replace the portrait
 
-The portrait is Vici's: `vici/assets/brand/portrait.jpg`, 640 × 640 px. The home page shows it in
-the middle hexagon of the honeycomb, which trims a sliver at the top and bottom and cuts the left
-and right corners, so frame head and shoulders centrally. The byline at the foot of every page uses
-the small copy, `vici/assets/brand/portrait-96.jpg`, which Vici makes with `scripts/brand/portrait.py`.
-To change the portrait, replace it in Vici and copy both files here as described under
-[Update Vici](#update-vici).
+The portrait is Vici's: `vici/assets/brand/portrait.jpg`, 640 × 640 px. The home page shows it whole
+in a square avatar on the merlot cover, beside the line that says who I am, so any square photo of
+head and shoulders works. The byline at the foot of every page uses the small copy,
+`vici/assets/brand/portrait-96.jpg`, which Vici makes with `scripts/brand/portrait.py`. To change the
+portrait, replace it in Vici and copy Vici again as described under [Update Vici](#update-vici).
 
 ## Preview locally
 
@@ -157,27 +173,26 @@ address in every byline comes from Vici's `src/brand/profile.json`: when the sit
 there first, then the byline's globe link on the three pages and the `url` in the home page's
 structured data.
 
-**Before going live**, consider a legal notice (Impressum) and a privacy notice: for a professional
-website run from Germany these are usually expected. They can be added as a fourth page, linked from
-the footer.
+**Before going live on an own domain**, add a legal notice (Impressum) and a privacy notice: for a
+professional website run from Germany these are usually expected. They can be added as a fourth page,
+linked from the footer.
 
 ## Shared header, navigation and footer
 
 The three pages repeat the same header, navigation and footer. A change there, such as a new
-navigation item, goes into all three files. Between phone and desktop widths (768 to 1023 px), the
-navigation shows only the first word of the two long page names (`<span class="site-nav-more">`
-holds the rest). On phones the links fold into a menu behind Vici's toggle; when the menu opens from
-the keyboard, `js/site.js` moves focus to its first link, because in the page the links come before
-the toggle.
+navigation item, goes into all three files. Between 768 and 1023 px, the navigation shows only the
+first word of the two long page names (`<span class="site-nav-more">` holds the rest). On phones the
+links fold into a menu behind Vici's toggle; when the menu opens from the keyboard, `js/site.js` moves
+focus to its first link, because in the page the links come before the toggle.
 
 ## Byline
 
-Vici 2.0 asks every page, prototype and website it builds to say who built it, this site included.
-Each page carries Vici's byline first in the footer's bottom row: "Built by", the portrait and the
-name with LinkedIn's mark as one link to LinkedIn, then a globe linking to this site's home page,
-with the tooltip "Website". Both links use `rel="author"`. The profile links in the footer's
-"Elsewhere" list and in the contact section use `rel="me"`, because on the personal site they point
-to Victor's own profiles.
+Vici asks every page, prototype and website it builds to say who built it, this site included. Each
+page ends with Vici's byline, last in the footer's bottom row: "Built by", the portrait and the name with
+LinkedIn's mark as one link to LinkedIn, then a globe linking to this site's home page, with the
+tooltip "Website". Both links use `rel="author"`. The profile links in the footer's "Elsewhere" list
+and in the contact part use `rel="me"`, because on the personal site they point to Victor's own
+profiles.
 
 ```html
 <p class="vc-byline">
@@ -189,7 +204,7 @@ to Victor's own profiles.
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">
-    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
     <span class="vc-tooltip" aria-hidden="true">Website</span>
   </span>
 </p>
@@ -202,76 +217,52 @@ domain, that file changes first and the byline follows it.
 
 The look is Vici's, and the site follows its guidelines:
 
-- `vici/` holds Vici's stylesheet, script, fonts, logo, the platforms' marks and the portrait,
-  copied unchanged from Vici 2.0 at commit `ddb0b95` (see `vici/README.md`). Don't edit these
-  files; change Vici and copy them again.
-- `css/site.css` only arranges Vici's components. The lists use Vici's layout classes (`vc-grid`,
-  `vc-cluster`, `vc-stack`); the hero with its honeycomb flower and the career section's two
-  columns keep small grids of their own. Colours, type, spacing, shadows and motion
-  come from Vici's tokens (`var(--vc-…)`), the breakpoints are Vici's (480, 768, 1024 px), and the
-  few lengths of its own (column minimums, the flower's size) are in `rem` on Vici's 4 px grid.
-  It adds no colour values, fonts, gradients or round shapes, and never touches Vici's private
-  properties. Its classes start with `site-`; every other class on the pages is Vici's.
-- The pages sit on Vici's flat canvas and surfaces, with no gradients, glows or background
-  patterns. The colour comes from the honeycomb's pastel cells and the dark contact section.
-- Cells carry meaning, as Vici 2.0 asks: every hexagon stands for something. The honeycomb
-  around the portrait lists the six fields of work, as a list that screen readers read too. A
-  prototype's cell shows its own page icon in the colour of its kind, and the timeline's cells mark
-  past and current roles. Headings that already say what a cell would show get none, and an
-  article shows its kind as a tag.
-- Colour carries meaning, as in Vici: merlot for the name, links and the one main button; the six
-  fields of work each have a pastel family in the honeycomb (teal, fjord, apricot, honey, lilac and
-  merlot's blush). The kinds of prototype are categories, so they take pastel families too: lilac
-  (Vici's colour for experimental work) for prototypes, fjord for demos, teal for tech-showcases.
-  Status, such as an upcoming event, takes Vici's semantic tones with an icon and a word.
-- Text follows Vici's writing and type rules: British English (`lang="en-GB"` on every page);
-  sentence case for headings, navigation and buttons; curly quotes in prose; no dashes as
-  punctuation, with the en dash only joining ranges such as 2017–2020; page titles that separate
-  their parts with a middle dot; no labels over headings, so an article's kind and date follow its
-  title; Bricolage only for short headlines of a line or two (long article titles are set in
-  Inter); no more than 75 characters per line in running text (Vici asks for 55 to 75; short card
-  texts are naturally narrower).
-- Buttons that only show an icon have a tooltip with their name. Standalone links, buttons and
-  cards that lead to another site show the external-link icon. Links inside a sentence (such as
-  "Built with Vici"), the footer's "Elsewhere" list, the byline and the buttons that carry
-  LinkedIn's or GitHub's logo go without it, as Vici's link rule says. The rows of *CV & project
-  overview* lead to files on this site, so they show Vici's download icon instead.
-- Light and dark theme follow the system setting; the moon/sun button switches and remembers the
-  choice. `js/theme.js` applies a stored choice before the page is drawn.
-- LinkedIn's [in] logo and GitHub's Invertocat are the platforms' own files, unchanged: black on
-  light surfaces and white on dark ones.
-- Links to my profiles use their canonical addresses and `rel="me"`; the byline's two links use
-  `rel="author"`, as on every surface Vici builds. All links open in the same tab, and the site
-  doesn't link to its own repository.
+- `vici/` holds Vici's `dist/` and `assets/` folders, copied unchanged from ViciDesign at commit
+  `bc5a0e6`, version 2.0.0 (see `vici/README.md`). Don't edit these files; change Vici and copy them again.
+- `css/site.css` only arranges Vici's components. Its layout of the home page is the landing starter's
+  own (`starters/landing.html` in ViciDesign), moved into a file because this site's security policy
+  refuses a `<style>` element. Colours, faces, sizes and spaces come from Vici's tokens (`var(--vc-…)`);
+  it declares no colour, font or Vici custom property of its own. Its classes start with `site-`; every
+  other class on the pages is Vici's.
+- The home page is a deck's title slide: the claim on the merlot field with its point under the rose
+  highlighter, Exhibit 1 beside it with its number, caption and source line, then the parts, each with
+  its heading on the cover's column and its body on the exhibit's, and the close on the merlot field.
+  The two list pages open with the same merlot field.
+- Colour carries meaning, as in Vici: merlot ink and the band, the rose highlighter on the claim's
+  point, and Vici's info tone for a status (Upcoming). Categories, such as a prototype's kind and topics
+  or an article's kind, are neutral tags with their word.
+- Icons only where they help someone find or recognise something: a prototype's page icon on its card,
+  the download icon on a document, the date and place on an entry, the theme and menu buttons.
+- Text follows Vici's writing rules: British English (`lang="en-GB"` on every page); sentence case for
+  headings, navigation and buttons; curly quotes; no dashes as punctuation, with the en dash only
+  joining ranges such as 2017–2020; page titles that separate their parts with a middle dot; every
+  short form written out where it first appears, except names, which stand as their holders write them.
+- Links stay in the same tab, so they carry no external icon. Buttons that only show an icon have a
+  tooltip with their name. Every target is at least 40 px high.
+- Light and dark theme follow the system setting; the moon and sun button switches and remembers the
+  choice. Vici's `vici-theme.js` applies a stored choice before the page is drawn.
+- LinkedIn's [in] logo and GitHub's Invertocat are the platforms' own files, unchanged.
+- Links to my profiles use their canonical addresses; the site doesn't link to its own repository.
 
 ### Update Vici
 
-`vici/README.md` lists the files and the Vici version they come from: 2.0 at commit `ddb0b95`,
-until Vici tags `v2.0.0`. To update, copy the same files from a newer Vici release into the same
-places, keep `vici/README.md` in step, and check the three pages in light and dark.
+`vici/README.md` names the commit the files come from and the command that copies a newer release.
+Copy `dist/` and `assets/` whole, keep `vici/README.md` in step, then run the checks below and look at
+the three pages in light and dark.
 
 ### Check the pages against Vici
 
-Vici's checks for the byline, its writing rules and the AI notice can run on these pages. Clone
-[ViciDesign](https://github.com/VictorPflueger/ViciDesign) into a folder named `ViciDesign` next to
-this repository's folder, at the commit `vici/README.md` names, and save this as `check-vici.mjs`
-in this repository's folder (it is not committed, so GitHub Pages doesn't publish it):
+Clone [ViciDesign](https://github.com/VictorPflueger/ViciDesign) into a folder named `ViciDesign` next
+to this repository's folder, at the commit `vici/README.md` names, and run Vici's page check on each
+page from this folder:
 
-```js
-import { readFileSync } from 'node:fs';
-import { bylineProblems } from '../ViciDesign/scripts/lib/byline.mjs';
-import { writingProblems } from '../ViciDesign/scripts/lib/writing.mjs';
-import { aiNoticeProblems } from '../ViciDesign/scripts/lib/ai.mjs';
-
-for (const page of ['index.html', 'prototypes.html', 'articles.html']) {
-  const html = readFileSync(page, 'utf8');
-  const problems = [...bylineProblems(html), ...writingProblems(html), ...aiNoticeProblems(html)];
-  console.log(page, problems.length ? problems : 'OK');
-}
+```sh
+for p in index.html prototypes.html articles.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$p" --website; done
 ```
 
-`node check-vici.mjs` prints `OK` for each page. The checks read the HTML files, so the text the
-data files add to the pages isn't covered: keep the data files to the same rules.
+Each ends on `PAGE OK`. The check reads the HTML files; the cards and entries the data files add are
+checked as rendered by `history/checks/site-checks.mjs`, which also runs the rebuild's other gates
+(`history/GATES.md`, and `history/checks/README.md` for how to run them).
 
 ## Privacy
 
@@ -287,10 +278,10 @@ prototypes.html          Prototypes, demos & tech-showcases
 articles.html            Articles, events & features
 data/prototypes.js       ← add prototypes, demos and tech-showcases here
 data/articles.js         ← add articles, events and features here
-js/site.js               turns the data files into cards and key figures; focus for the phone menu
-js/theme.js              applies a stored light or dark choice before the page is drawn
+js/site.js               turns the data files into Exhibit 1, the key figures, cards and entries; focus for the phone menu
 css/site.css             layout of the pages, on top of Vici
 documents/               ← the PDFs of the CV and project overview, offered on the home page
-vici/                    Vici, copied unchanged (stylesheet, script, fonts, logo, marks, portrait)
+vici/                    Vici 2.0.0, copied unchanged (stylesheet, scripts, fonts, logo, marks, portrait)
+history/                 the rebuild's gates and the checks that prove them
 images/prototypes/       for a prototype's own picture, if one is ever used (create the folder)
 ```

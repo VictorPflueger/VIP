@@ -1,378 +1,195 @@
-/* Victor Pflüger's website: its own layout on top of Vici (vici/dist/vici.min.css).
+/* Victor Pflüger's website: the layout of the three pages, on top of Vici 2.0 (vici/dist/vici.min.css).
  *
- * Vici supplies the colours, type, components, layout primitives and dark theme. This file only
- * arranges them: it uses Vici's tokens (var(--vc-…)) and breakpoints (480, 768, 1024 px), and adds
- * no colour values, fonts or round shapes of its own. Class names here start with "site-";
- * everything else on the pages is a Vici class.
+ * This file only arranges Vici's components. It takes every colour, face, size and space from Vici's tokens
+ * (var(--vc-…)), declares no colour, font or Vici custom property of its own, keeps every corner square and
+ * draws rules as Vici does: 1 px of --vc-border, hairlines in --vc-border-subtle. Its classes start with
+ * site-; every other class on the pages is Vici's.
+ *
+ * The home page follows Vici's landing starter (starters/landing.html in ViciDesign): a cover on the merlot
+ * field beside Exhibit 1 of the work, like a deck's title slide, then parts with their head on the cover's
+ * column and their body on the exhibit's, and a close on the merlot field again. Everything keeps to the
+ * band's measure: on a wide screen the words start where the band's start and the fields run on to the
+ * window's edges. The gutter is Vici's, clamp(1rem, 4vw, 2.5rem). The starter keeps these rules in a <style>
+ * element; this site's content security policy refuses one, so they live here.
  */
 
-/* ---- header ------------------------------------------------------------------------------- */
+.site-hero,
+.site-figures,
+.site-part,
+.site-close,
+.site-page-head,
+.site-page-body {
+  --site-g: clamp(1rem, 4vw, 2.5rem);
+  --site-edge: max(var(--site-g), calc((100% - var(--vc-container-wide)) / 2));
+}
 
-/* The header lines up with the page content instead of Vici's wider default. */
-.vc-header { --vc-header-max: var(--vc-container-content); }
+/* ---- header ------------------------------------------------------------------------------------ */
 
-/* Between phone and desktop the navigation shows the first word of each page's name, so the
-   bar stays on one line; the menu on phones and the bar on wide screens show the full names. */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* the brand is a target of 40 px, like every target on this site */
+.vc-header__brand { min-height: var(--vc-control-md); }
+
+/* Between 768 and 1023 px the navigation shows only the first word of the two long page names. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .site-nav-more { display: none; }
 }
 
-/* The theme toggle needs vici.js; without it the page simply follows the system setting. */
-:root:not(.vc-js) [data-vc-theme-toggle] { display: none; }
+/* ---- the cover and Exhibit 1 (home) ------------------------------------------------------------ */
 
-/* ---- shared --------------------------------------------------------------------------------- */
+.site-hero { display: grid; grid-template-columns: var(--site-edge) minmax(0, 5fr) minmax(0, 7fr) var(--site-edge); }
+.site-cover { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; gap: 0; padding: 0; }
+.site-cover__in,
+.site-close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
+.site-cover__in {
+  grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box;
+  min-height: calc(100dvh - var(--vc-band-height)); padding: var(--vc-space-8) var(--site-g) var(--vc-space-8) 0;
+}
+/* The claim is the cover's title slide, set a step below the starter's 6xl because Victor's sentence is
+   longer than the starter's example: it stays a block of four or five lines beside the exhibit. */
+.site-cover .vc-claim { margin: 0; max-width: 17ch; font-size: var(--vc-font-size-5xl); line-height: 1.06; }
+.site-cover p,
+.site-close p { max-width: 40ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+/* who Victor is: the portrait beside his name and role, above the claim */
+.site-who { display: flex; align-items: center; gap: var(--vc-space-5); }
+.site-who > .vc-avatar { flex: none; }
+.site-cover .site-who__text { color: var(--vc-on-band); font-size: var(--vc-font-size-md); max-width: 30ch; }
+.site-work { grid-column: 3 / 5; display: grid; grid-template-columns: subgrid; align-content: start; padding-block: var(--vc-space-8); }
+.site-work > .vc-exhibit { grid-column: 1; margin-inline-start: var(--site-g); }
+.site-work tbody th { width: 9rem; vertical-align: top; color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
+.site-work td { vertical-align: top; }
+/* a prototype's name and what it is: side by side on a wide screen, the name above it where room is short */
+.site-proto-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-1) var(--vc-space-6); }
+/* the names in the text colour over a hairline, so no row stands out: the exhibit lists, it marks no point */
+.site-proto-row > a { color: var(--vc-text); font-weight: var(--vc-weight-semibold); text-decoration-color: var(--vc-border); }
+.site-proto-row > a:hover { text-decoration-color: currentColor; }
+.site-proto-row > span { color: var(--vc-text-muted); }
+.site-work tr.site-topic-first > * { border-top: var(--vc-stroke-thin) solid var(--vc-border); }
 
-.site-section-head {
-  /* Vici's reading width: lines of 55–75 characters */
-  max-width: var(--vc-container-prose);
-  margin-bottom: var(--vc-space-10);
-}
-.site-section-head h2 { margin-bottom: var(--vc-space-3); }
-.site-section-head > :last-child { margin-bottom: 0; }
+/* ---- key figures (home) ------------------------------------------------------------------------ */
 
-/* ---- home: hero ----------------------------------------------------------------------------- */
+.site-figures { padding: var(--vc-space-10) var(--site-edge); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.site-figures .vc-figures { margin: 0; }
+/* the two figures that count a page are links to it: the whole figure is the target */
+.site-stat-link { display: block; color: inherit; text-decoration: none; }
+.site-stat-link > span { display: block; }
+.site-stat-link .vc-stat__label { text-decoration: underline; text-decoration-color: var(--vc-border); text-underline-offset: 0.2em; transition: text-decoration-color var(--vc-duration-quick) var(--vc-ease-standard); }
+.site-stat-link:hover .vc-stat__label { text-decoration-color: currentColor; }
 
-/* The hero and the heads of the list pages sit on the page's flat canvas. The colour comes from
-   the honeycomb's pastel cells: Vici 2.0 keeps the honeycomb for real content and asks for flat
-   grounds rather than gradients. */
-.site-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--vc-space-12);
-}
-.site-hero__name { margin-bottom: var(--vc-space-4); }
-.site-hero__role {
-  margin: 0 0 var(--vc-space-4);
-  text-wrap: balance;
-}
-.site-hero__facts {
-  --vc-cluster-gap: var(--vc-space-2) var(--vc-space-6);
-  margin: 0 0 var(--vc-space-6);
-  padding: 0;
-  list-style: none;
-  color: var(--vc-text-muted);
-  font-size: var(--vc-font-size-sm);
-}
-.site-hero__facts li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--vc-space-2);
-  margin: 0;
-}
-.site-hero__lead {
-  max-width: var(--vc-container-prose);
-  margin-bottom: var(--vc-space-8);
-}
-.site-hero__lead strong { color: var(--vc-text); }
+/* ---- the parts (home) -------------------------------------------------------------------------- */
 
-/* The honeycomb flower: the portrait in the middle cell, the six fields of work around it.
-   Flat-top cells of height --site-flower-h sit in three columns that overlap by a quarter of a
-   cell; the side columns drop by half a cell, so every neighbour shares an edge with the middle.
-   The sizes are the site's own properties: Vici's components keep their private ones. */
-.site-flower {
-  --site-flower-h: clamp(6.25rem, 10.5vw, 9.25rem);
-  --site-flower-w: calc(var(--site-flower-h) * 1.1547);
-  --site-flower-gap: var(--vc-honeycomb-gap, 6px);   /* Vici's honeycomb gap */
-  display: grid;
-  grid-template-columns: repeat(3, calc(var(--site-flower-w) * 0.75 + var(--site-flower-gap) * 0.866));
-  grid-template-rows: repeat(6, calc((var(--site-flower-h) + var(--site-flower-gap)) / 2));
-  padding-right: calc(var(--site-flower-w) * 0.25);
-  justify-content: center;
+.site-part {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start;
+  padding: clamp(4rem, 2rem + 5vw, 7rem) var(--site-edge) clamp(3rem, 1.5rem + 3vw, 5rem);
+  border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
 }
-.site-flower__portrait,
-.site-flower__cell {
-  width: var(--site-flower-w);
-  height: var(--site-flower-h);
-  margin: 0;
-}
-/* The six fields are a list. It spans the flower and lays its cells on the flower's own tracks
-   (subgrid), so the portrait and the fields share one honeycomb. */
-.site-flower__fields {
-  display: grid;
-  grid-area: 1 / 1 / -1 / -1;
-  grid-template-columns: subgrid;
-  grid-template-rows: subgrid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@supports not (grid-template-rows: subgrid) {
-  .site-flower__fields { display: contents; }
-}
-/* Vici's tile label follows the cell (its height × 0.13, at most the small text size). On phones
-   the cells follow the screen width, so the labels follow the cell even at large text sizes,
-   where the tile's own minimum would make them outgrow it. */
-.site-flower__cell { font-size: min(calc(var(--site-flower-h) * 0.13), var(--vc-font-size-sm)); }
-.site-flower__portrait { grid-area: 3 / 2 / span 2; }
-.site-flower__cell--n { grid-area: 1 / 2 / span 2; }
-.site-flower__cell--ne { grid-area: 2 / 3 / span 2; }
-.site-flower__cell--se { grid-area: 4 / 3 / span 2; }
-.site-flower__cell--s { grid-area: 5 / 2 / span 2; }
-.site-flower__cell--sw { grid-area: 4 / 1 / span 2; }
-.site-flower__cell--nw { grid-area: 2 / 1 / span 2; }
+.site-figures + .site-part { border-top: 0; }
+.site-part__head { padding-inline-end: var(--site-g); }
+.site-part__body { padding-inline-start: var(--site-g); }
+.site-part h2,
+.site-close h2 { margin: 0; font-size: var(--vc-font-size-5xl); line-height: 1.08; }
+.site-part__head p { max-width: 40ch; margin: var(--vc-space-4) 0 0; color: var(--vc-text-muted); }
+.site-part .vc-timeline { margin: 0; }
 
-@media (max-width: 1023px) {
-  .site-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-8); }
-  /* on narrower screens the portrait comes first, the name right under it */
-  .site-flower { order: -1; }
-}
-@media (max-width: 479px) {
-  /* five cells across a phone: three columns of 0.75 + the last quarter = 2.5 cell widths */
-  .site-flower { --site-flower-h: min(6.5rem, calc((100vw - 2 * var(--vc-gutter, 1rem) - 16px) / 2.887)); }
-}
-
-/* ---- home: key figures ---------------------------------------------------------------------- */
-
-.site-glance { padding-block: 0 var(--vc-space-4); }
-/* Vici's four-column grid: four, then two, then one column */
-.site-stats {
-  --vc-grid-gap: var(--vc-space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-stats > li {
-  display: flex;
-  margin: 0;
-}
-.site-stats .vc-stat { flex: 1; }
-.site-stats .vc-stat__value { margin-top: auto; padding-top: var(--vc-space-2); }
-/* The cards of a row share their rows (subgrid), so labels, figures and notes line up across
-   the row at any width and text size, however the labels and notes wrap. */
-@supports (grid-template-rows: subgrid) {
-  .site-stats { row-gap: 0; }
-  .site-stats > li {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    margin-bottom: var(--vc-space-4);
-  }
-  .site-stats .vc-stat {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
-}
-/* without subgrid, every note keeps room for two lines in four columns */
-@supports not (grid-template-rows: subgrid) {
-  @media (min-width: 1024px) {
-    .site-stats .vc-stat__note { min-height: 2lh; }
-  }
-}
-/* Linked key figures behave like Vici's interactive cards: they lift with a card-on-hover shadow. */
-.site-stat-link {
-  color: inherit;
-  text-decoration: none;
-  transition:
-    translate var(--vc-duration-base) var(--vc-ease-standard),
-    box-shadow var(--vc-duration-base) var(--vc-ease-standard),
-    border-color var(--vc-duration-base) var(--vc-ease-standard);
-}
-.site-stat-link:hover {
-  translate: 0 -2px;
-  border-color: var(--vc-border);
-  box-shadow: var(--vc-shadow-lg);
-  color: inherit;
-  text-decoration: none;
-}
-.site-stat-link__go {
-  margin-inline-start: auto;
-  color: var(--vc-accent-text);
-}
-/* in forced colours the arrow takes the link's system colour, like every other Vici icon */
-@media (forced-colors: active) {
-  .site-stat-link__go { color: inherit; }
-}
-
-/* ---- home: fields of work ------------------------------------------------------------------- */
-
-/* Vici's auto grid */
+/* the six fields of work: a ruled list, each field's title over its one sentence */
 .site-fields {
-  --vc-grid-min: 18rem;
-  --vc-grid-gap: var(--vc-space-10) var(--vc-space-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); column-gap: var(--vc-space-8);
+  margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text);
 }
-.site-field { margin: 0; }
-.site-field h3 {
-  margin: 0 0 var(--vc-space-2);
-  font-size: var(--vc-font-size-xl);
-}
-.site-field p {
-  margin: 0;
-  color: var(--vc-text-muted);
-}
+.site-fields > li { margin: 0; padding: var(--vc-space-4) 0 var(--vc-space-5); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.site-fields > li::before { display: none; }
+.site-fields h3 { margin: 0 0 var(--vc-space-1); font-family: var(--vc-font-text); font-size: var(--vc-font-size-lg); line-height: 1.35; }
+.site-fields p { margin: 0; color: var(--vc-text-muted); }
 
-/* ---- home: career, education ---------------------------------------------------------------- */
+/* education and recognition: two lists, each under its own heading */
+.site-facts-group + .site-facts-group { margin-top: var(--vc-space-10); }
+.site-facts-group h3 { margin: 0 0 var(--vc-space-3); font-size: var(--vc-font-size-xl); }
+.site-facts { margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text); }
+.site-facts > li { display: flex; flex-direction: column; gap: var(--vc-space-1); margin: 0; padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.site-facts > li::before { display: none; }
+.site-fact__title { font-weight: var(--vc-weight-semibold); }
+.site-fact__sub { color: var(--vc-text-muted); }
 
-.site-split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: var(--vc-space-8) var(--vc-space-16);
-  align-items: start;
-}
-.site-split > .site-section-head { margin-bottom: 0; }
-@media (max-width: 1023px) {
-  .site-split { grid-template-columns: minmax(0, 1fr); }
-}
-.site-timeline { max-width: var(--vc-container-prose); }
+/* the documents: Vici's list group, capped at the prose width */
+.site-documents { max-width: var(--vc-container-prose); margin: 0; }
 
-.site-panel-title { margin-bottom: var(--vc-space-4); }
-.site-facts { margin: 0; }
-.site-facts > li + li { margin-top: var(--vc-space-4); }
-.site-fact__title {
-  display: block;
-  font-weight: var(--vc-weight-semibold);
-}
-.site-fact__sub {
-  display: block;
-  max-width: var(--vc-container-prose);
-  color: var(--vc-text-muted);
-  font-size: var(--vc-font-size-sm);
-}
+/* ---- the close: Let's talk on the merlot field (home) -------------------------------------------- */
 
-/* ---- home: CV and project overview ---------------------------------------------------------- */
+.site-close { padding: clamp(4rem, 1.5rem + 5vw, 8rem) var(--site-edge); }
+.site-close h2 { color: var(--vc-on-band); font-size: var(--vc-font-size-6xl); }
 
-/* Vici's list group, one row per PDF, beside the section head like the career timeline, and no
-   wider than the timeline when the columns stack. */
-.site-documents { max-width: var(--vc-container-prose); }
+/* ---- the head of the two list pages, on the merlot field ------------------------------------------ */
 
-/* ---- home: contact -------------------------------------------------------------------------- */
+.site-page-head { display: block; padding: clamp(3rem, 1.5rem + 4vw, 5rem) var(--site-edge) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+.site-page-head h1 { max-width: 22ch; margin: 0; }
+.site-page-head p { max-width: 56ch; margin: var(--vc-space-4) 0 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+.site-page-body { padding: clamp(3rem, 1.5rem + 3vw, 4.5rem) var(--site-edge) clamp(4rem, 2rem + 4vw, 6rem); }
 
-.site-contact { text-align: center; }
-.site-contact__lead {
-  max-width: var(--vc-container-prose);
-  margin-inline: auto;
-}
-.site-contact__actions {
-  justify-content: center;
-  margin-top: var(--vc-space-6);
-}
+/* ---- prototype cards ------------------------------------------------------------------------- */
 
-/* ---- footer --------------------------------------------------------------------------------- */
-
-.site-footer-note {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--vc-space-2);
-}
-
-/* ---- prototypes and articles: page head ----------------------------------------------------- */
-
-/* both are Vici sections; the head sits close to its list */
-.site-page-head { padding-bottom: var(--vc-space-6); }
-.site-page-head .vc-lead {
-  max-width: var(--vc-container-prose);
-  margin: 0;
-}
-.site-page-body { padding-top: var(--vc-space-8); }
-
-/* ---- prototypes ----------------------------------------------------------------------------- */
-
-/* The page's parts (functional, then methodological), spaced like the years on the articles page */
-.site-proto-group + .site-proto-group { margin-top: var(--vc-space-12); }
-.site-proto-group__title { margin: 0 0 var(--vc-space-5); }
-
-/* Vici's auto grid */
-.site-cards {
-  --vc-grid-min: 22rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-cards > li { margin: 0; }
-.site-proto__head {
-  display: flex;
-  flex-wrap: wrap;   /* at large text sizes the name moves under its cell */
-  align-items: center;
-  gap: var(--vc-space-4);
-  margin-bottom: var(--vc-space-2);
-}
-.site-proto__icon {
-  flex: none;
-  width: auto;
-  height: var(--vc-cell-xl);
-}
-.site-proto__head .vc-cell { flex: none; }
-/* the name stays beside its cell and wraps there; only at large text sizes does it move under */
-.site-proto__titles {
-  flex: 1 1 10rem;
-  min-width: 0;
-}
-/* without an icon, the name's first letter, set like Vici's initials avatars */
-.site-proto__initial {
-  font-size: var(--vc-font-size-xl);
-  font-weight: var(--vc-weight-semibold);
-}
-.site-proto__head .vc-card__meta { margin: var(--vc-space-1) 0 0; }
-/* kind and topics in Vici's cluster */
-.site-tags {
-  margin: var(--vc-space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
+.site-group + .site-group { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+.site-group > h2 { margin: 0 0 var(--vc-space-6); padding-bottom: var(--vc-space-3); border-bottom: var(--vc-stroke-thin) solid var(--vc-text); }
+.site-cards { --vc-grid-min: 20rem; }
+.site-cards > li { display: flex; }
+.site-cards > li > .vc-card { flex: 1; }
+.site-cards .vc-card__body { display: flex; flex-direction: column; gap: var(--vc-space-3); }
+.site-cards .vc-card__body > * { margin: 0; }
+.site-card-head { display: flex; align-items: flex-start; gap: var(--vc-space-4); }
+.site-card-head > .vc-icon { flex: none; margin-top: var(--vc-space-1); }
+.site-card-head > .site-card-img { flex: none; inline-size: 48px; block-size: 48px; object-fit: contain; }
+.site-card-head .vc-card__title { margin: 0; }
+.site-card-head .vc-card__meta { margin: var(--vc-space-1) 0 0; }
+.site-tags { margin: 0; padding: 0; list-style: none; }
 .site-tags > li { margin: 0; }
-.site-note {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--vc-space-2);
-  color: var(--vc-text-muted);
-  font-size: var(--vc-font-size-sm);
-}
-.site-note > .vc-icon { margin-top: calc((1lh - var(--vc-icon-size, 1.25rem)) / 2); }
-.site-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--vc-space-2);
-  margin-inline-end: auto;
-  color: var(--vc-accent-text);
-  font-size: var(--vc-font-size-sm);
-  font-weight: var(--vc-weight-semibold);
-}
+.site-tags > li::before { display: none; }
+.site-note { display: flex; gap: var(--vc-space-2); align-items: flex-start; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.site-note > .vc-icon { flex: none; margin-top: 0.15em; }
+.site-cards .vc-card__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vc-space-2) var(--vc-space-4); margin-top: auto; }
+.site-card-cta { display: inline-flex; align-items: center; gap: var(--vc-space-2); min-height: var(--vc-control-md); color: var(--vc-text-link); font-weight: var(--vc-weight-semibold); }
 
-/* ---- articles ------------------------------------------------------------------------------- */
+/* ---- article entries ---------------------------------------------------------------------------- */
 
-.site-year {
-  margin: var(--vc-space-12) 0 var(--vc-space-5);
-  font-size: var(--vc-font-size-3xl);
-  font-variant-numeric: tabular-nums;
-}
-.site-year-group:first-child .site-year { margin-top: 0; }
-/* Vici's stack of cards */
-.site-entries {
-  --vc-stack-gap: var(--vc-space-4);
-  max-width: var(--vc-container-narrow);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* descriptions keep Vici's reading width: lines of 55–75 characters */
-.site-entry .vc-card__body > p:not([class]) { max-width: var(--vc-container-prose); }
-.site-entry__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--vc-space-2) var(--vc-space-4);
-  color: var(--vc-text-muted);
-  font-size: var(--vc-font-size-sm);
-}
+.site-year + .site-year { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+.site-year > h2 { margin: 0 0 var(--vc-space-6); padding-bottom: var(--vc-space-3); border-bottom: var(--vc-stroke-thin) solid var(--vc-text); }
+.site-entries { max-width: var(--vc-container-narrow); margin: 0; padding: 0; list-style: none; }
+.site-entries > li::before { display: none; }
+.site-entry .vc-card__body { display: flex; flex-direction: column; gap: var(--vc-space-3); }
+.site-entry .vc-card__body > * { margin: 0; }
+.site-entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2) var(--vc-space-4); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 .site-entry__meta > span,
-.site-entry__meta > time {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--vc-space-1);
-}
-.site-entry__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--vc-space-2) var(--vc-space-4);
-  margin-top: var(--vc-space-2);
-  font-size: var(--vc-font-size-sm);
-}
-.site-entry__role { color: var(--vc-text-muted); }
+.site-entry__meta > time { display: inline-flex; align-items: center; gap: var(--vc-space-1); }
+.site-entry__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2) var(--vc-space-4); }
+.site-entry__role { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
-/* An empty list, or a list that needs JavaScript */
-.site-empty { margin-inline: auto; }
+/* ---- footer -------------------------------------------------------------------------------------- */
+
+/* The footer's links and the byline's are targets of at least 40 px, as every target on this site. */
+.vc-footer li > a,
+.site-footer .vc-byline a { display: inline-flex; align-items: center; min-height: var(--vc-control-md); }
+.site-footer .vc-footer__bottom > span { display: inline-flex; align-items: center; gap: var(--vc-space-2); }
+.site-footer .vc-footer__bottom a:not([class]) { display: inline-flex; align-items: center; min-height: var(--vc-control-md); }
+
+/* ---- narrower screens ---------------------------------------------------------------------------- */
+
+@media (min-width: 1200px) {
+  .site-proto-row { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+}
+@media (max-width: 999.98px) {
+  .site-hero { grid-template-columns: var(--site-edge) minmax(0, 1fr) var(--site-edge); }
+  .site-cover,
+  .site-work { grid-column: 1 / -1; }
+  .site-cover__in { position: static; min-height: 0; padding-inline-end: 0; }
+  .site-work > .vc-exhibit { grid-column: 2; margin-inline-start: 0; }
+  .site-work tbody th { width: auto; }
+  .site-part { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-8); }
+  .site-part__head,
+  .site-part__body { padding-inline: 0; }
+}
+@media (max-width: 39.99em) {
+  .site-work :is(th, td) { padding-inline: var(--vc-space-2); }
+  .site-work :is(thead th:first-child, tbody th) { padding-inline-start: 0; }
+  .site-work :is(thead th:last-child, td) { padding-inline-end: 0; }
+  .site-cover .vc-claim { font-size: var(--vc-font-size-4xl); }
+  .site-close h2 { font-size: var(--vc-font-size-5xl); }
+}
+
+/* Without scripts the theme button would do nothing, so it is hidden until vici.js marks the page. */
+:root:not(.vc-js) [data-vc-theme-toggle] { display: none; }

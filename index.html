@@ -16,14 +16,15 @@
   <title>Victor Pflüger · Data Science &amp; Artificial Intelligence</title>
   <link rel="icon" href="vici/assets/logo/favicon.svg" type="image/svg+xml">
 
-  <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. -->
+  <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. vici-theme.js sets the
+       reader's light or dark choice before the page is drawn. -->
   <link rel="stylesheet" href="vici/dist/vici.min.css">
   <link rel="stylesheet" href="css/site.css">
-  <script src="js/theme.js"></script>
+  <script src="vici/dist/vici-theme.js"></script>
   <script src="vici/dist/vici.js" defer></script>
 
   <!-- The lists live in the data files: plain scripts that set window globals, so the pages also
-       work when opened straight from disk. js/site.js turns them into cards and key figures. -->
+       work when opened straight from disk. js/site.js turns them into Exhibit 1 and the key figures. -->
   <script src="data/prototypes.js" defer></script>
   <script src="data/articles.js" defer></script>
   <script src="js/site.js" defer></script>
@@ -48,11 +49,7 @@
 
   <header class="vc-header">
     <div class="vc-header__inner">
-      <a class="vc-header__brand" href="index.html">
-        <img class="vc-when-light" src="vici/assets/logo/vertex/color.svg" alt="" width="28" height="26">
-        <img class="vc-when-dark" src="vici/assets/logo/vertex/dark.svg" alt="" width="28" height="26">
-        Victor Pflüger
-      </a>
+      <a class="vc-header__brand" href="index.html"><img src="vici/assets/logo/vertex/dark.svg" alt="" width="29" height="26">Victor Pflüger</a>
       <nav class="vc-header__nav" aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
         <a href="prototypes.html">Prototypes<span class="site-nav-more">, demos &amp; tech-showcases</span></a>
@@ -72,204 +69,163 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="vc-section site-hero" aria-labelledby="intro-title">
-      <div class="vc-container site-hero__grid">
-        <div>
-          <h1 id="intro-title" class="vc-display site-hero__name">Victor Pflüger</h1>
-          <p class="vc-h4 site-hero__role">Senior Consultant for Data Science &amp; Artificial Intelligence</p>
-          <ul class="vc-cluster site-hero__facts">
-            <li><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>Detecon International (Deutsche Telekom Group)</li>
-            <li><span class="vc-icon vc-icon--pin" aria-hidden="true"></span>Berlin</li>
-          </ul>
-          <p class="vc-lead site-hero__lead"><strong>Data and AI only pay off once they reach everyday decisions and processes.</strong> I help organisations get there, with the right use cases, data they can trust and governance that holds up under the EU AI Act.</p>
-          <a class="vc-button vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me">Connect on LinkedIn <span class="vc-icon vc-icon--external" aria-hidden="true"></span></a>
+    <div class="site-hero">
+      <!-- The cover, a deck's title slide on the merlot field: the portrait, the claim with its point under
+           the highlighter, who Victor is and the two ways on. To change the photo, see README.md. -->
+      <section class="site-cover vc-band" aria-labelledby="claim">
+        <div class="site-cover__in">
+          <div class="site-who">
+            <span class="vc-avatar vc-avatar--2xl"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
+            <p class="site-who__text">I’m Victor Pflüger, Senior Consultant for Data Science &amp; Artificial Intelligence at Detecon International (Deutsche Telekom Group) in Berlin.</p>
+          </div>
+          <h1 class="vc-claim" id="claim">Data and AI only pay off once they reach <mark>everyday decisions</mark> and processes.</h1>
+          <p>I help organisations get there, with the right use cases, data they can trust and governance that holds up under the EU AI Act.</p>
+          <div class="vc-cluster">
+            <a class="vc-button vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me">Connect on LinkedIn</a>
+            <a class="vc-button vc-button--secondary vc-button--lg" href="prototypes.html">See my prototypes</a>
+          </div>
         </div>
+      </section>
 
-        <!-- Victor in the middle of a honeycomb, his six fields of work around him, marked up as a
-             list so screen readers read the fields too. "What I work on" describes each one. To
-             change the photo, see README.md. -->
-        <div class="site-flower">
-          <span class="vc-avatar site-flower__portrait"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-          <ul class="site-flower__fields">
-            <li class="vc-tile vc-tile--teal site-flower__cell site-flower__cell--n"><span class="vc-icon vc-icon--search" aria-hidden="true"></span>AI strategy</li>
-            <li class="vc-tile vc-tile--fjord site-flower__cell site-flower__cell--ne"><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>Data quality</li>
-            <li class="vc-tile vc-tile--lilac site-flower__cell site-flower__cell--se"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agentic AI</li>
-            <li class="vc-tile vc-tile--apricot site-flower__cell site-flower__cell--s"><span class="vc-icon vc-icon--chart-line" aria-hidden="true"></span>Machine learning</li>
-            <li class="vc-tile vc-tile--honey site-flower__cell site-flower__cell--sw"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Dashboards &amp; BI</li>
-            <li class="vc-tile vc-tile--merlot site-flower__cell site-flower__cell--nw"><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>EU AI Act</li>
-          </ul>
-        </div>
+      <!-- Exhibit 1: every card of data/prototypes.js by topic (a card's last tag), built by js/site.js. -->
+      <section class="site-work" id="work" aria-label="Work">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 1</span><span data-count="prototypes">13</span> <span data-noun="prototypes">prototypes, demos and tech-showcases</span>, by topic</figcaption>
+          <div class="vc-table-wrap">
+            <table class="vc-table">
+              <thead><tr><th scope="col">Topic</th><th scope="col">Prototype</th></tr></thead>
+              <tbody id="work-rows">
+                <tr><td colspan="2">The list is built by a script, and scripts are switched off in your browser. The <a href="prototypes.html">prototypes page</a> names them all.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vc-exhibit__source">Source: the cards on <a href="prototypes.html">Prototypes, demos &amp; tech-showcases</a>, each linking to its live prototype.</p>
+        </figure>
+      </section>
+    </div>
+
+    <!-- The key figures. The two counts are the lengths of the data files: js/site.js sets them, and the
+         numbers written here are only what a reader without scripts sees (keep them equal to the lists). -->
+    <section class="site-figures" aria-label="At a glance">
+      <div class="vc-figures">
+        <article class="vc-stat">
+          <p class="vc-stat__label">With Deutsche Telekom Group since</p>
+          <p class="vc-stat__value">2017</p>
+          <p class="vc-stat__note">dual study, deal management, consulting</p>
+        </article>
+        <article class="vc-stat">
+          <p class="vc-stat__label">In Data Science &amp; AI at Detecon since</p>
+          <p class="vc-stat__value">2022</p>
+          <p class="vc-stat__note">core team and talent programme</p>
+        </article>
+        <article class="vc-stat">
+          <a class="site-stat-link" href="prototypes.html">
+            <span class="vc-stat__label">Prototypes, demos &amp; tech-showcases</span>
+            <span class="vc-stat__value" data-count="prototypes">13</span>
+            <span class="vc-stat__note">working examples to try</span>
+          </a>
+        </article>
+        <article class="vc-stat">
+          <a class="site-stat-link" href="articles.html">
+            <span class="vc-stat__label">Articles, events &amp; features</span>
+            <span class="vc-stat__value" data-count="articles">4</span>
+            <span class="vc-stat__note" data-latest="articles">latest Sep 2026</span>
+          </a>
+        </article>
       </div>
     </section>
 
-    <section class="site-glance" aria-label="At a glance">
-      <div class="vc-container">
-        <ul class="vc-grid vc-grid--4 site-stats">
-          <li>
-            <div class="vc-stat">
-              <p class="vc-stat__label"><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>With Deutsche Telekom Group since</p>
-              <p class="vc-stat__value">2017</p>
-              <p class="vc-stat__note">dual study, deal management, consulting</p>
-            </div>
-          </li>
-          <li>
-            <div class="vc-stat">
-              <p class="vc-stat__label"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>In Data Science &amp; AI at Detecon since</p>
-              <p class="vc-stat__value">2022</p>
-              <p class="vc-stat__note">core team and talent programme</p>
-            </div>
-          </li>
-          <li>
-            <a class="vc-stat site-stat-link" href="prototypes.html">
-              <span class="vc-stat__label"><span class="vc-icon vc-icon--cube" aria-hidden="true"></span><span>Prototypes, demos &amp; tech-showcases</span><span class="vc-icon vc-icon--arrow-right site-stat-link__go" aria-hidden="true"></span></span>
-              <span class="vc-stat__value" data-count="prototypes">13</span>
-              <span class="vc-stat__note">working examples to try</span>
-            </a>
-          </li>
-          <li>
-            <a class="vc-stat site-stat-link" href="articles.html">
-              <span class="vc-stat__label"><span class="vc-icon vc-icon--book" aria-hidden="true"></span><span>Articles, events &amp; features</span><span class="vc-icon vc-icon--arrow-right site-stat-link__go" aria-hidden="true"></span></span>
-              <span class="vc-stat__value" data-count="articles">4</span>
-              <span class="vc-stat__note" data-latest="articles">latest Sep 2026</span>
-            </a>
-          </li>
+    <!-- The six fields of work, the subjects Victor wants to be found for. -->
+    <section class="site-part" id="fields" aria-labelledby="work-title">
+      <div class="site-part__head">
+        <h2 id="work-title">What I work on</h2>
+        <p>As Senior Consultant at Detecon, I guide mid-market and enterprise-scale organisations in implementing AI directly into their products, services and processes, from the first use-case workshop and prototype to rollout.</p>
+      </div>
+      <div class="site-part__body">
+        <ul class="site-fields">
+          <li><h3>AI strategy &amp; use cases</h3><p>Finding the use cases worth doing and proving them quickly with a prototype.</p></li>
+          <li><h3>Data enablement &amp; data quality</h3><p>Modern data models and the data foundation every AI use case needs.</p></li>
+          <li><h3>Data science &amp; machine learning</h3><p>Analytics and models that answer concrete business questions.</p></li>
+          <li><h3>Data visualisation &amp; business intelligence (BI)</h3><p>Decision-ready dashboards and lean, fast Power BI models.</p></li>
+          <li><h3>Generative &amp; agentic AI</h3><p>Generative AI applications and AI agents with a clear business case and guardrails.</p></li>
+          <li><h3>Data governance &amp; EU AI Act</h3><p>Compliance and risk controls built in from day one.</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="vc-section" aria-labelledby="work-title">
-      <div class="vc-container">
-        <div class="site-section-head">
-          <h2 id="work-title">What I work on</h2>
-          <p class="vc-text-muted">As Senior Consultant at Detecon, I guide mid-market and enterprise-scale organisations in implementing AI directly into their products, services and processes, from the first use-case workshop and prototype to rollout.</p>
-        </div>
-        <ul class="vc-grid site-fields">
-          <li class="site-field">
-            <h3>AI strategy &amp; use cases</h3>
-            <p>Finding the use cases worth doing and proving them quickly with a prototype.</p>
-          </li>
-          <li class="site-field">
-            <h3>Data enablement &amp; data quality</h3>
-            <p>Modern data models and the data foundation every AI use case needs.</p>
-          </li>
-          <li class="site-field">
-            <h3>Data science &amp; machine learning</h3>
-            <p>Analytics and models that answer concrete business questions.</p>
-          </li>
-          <li class="site-field">
-            <h3>Data visualisation &amp; BI</h3>
-            <p>Decision-ready dashboards and lean, fast Power BI models.</p>
-          </li>
-          <li class="site-field">
-            <h3>Generative &amp; agentic AI</h3>
-            <p>GenAI applications and AI agents with a clear business case and guardrails.</p>
-          </li>
-          <li class="site-field">
-            <h3>Data governance &amp; EU AI Act</h3>
-            <p>Compliance and risk controls built in from day one.</p>
-          </li>
-        </ul>
+    <section class="site-part" id="career" aria-labelledby="career-title">
+      <div class="site-part__head">
+        <h2 id="career-title">Career</h2>
+        <p>I started in the Deutsche Telekom Group as a dual student and later worked as a Deal Manager, so I look at every data and AI initiative from both the technical and the business side.</p>
       </div>
-    </section>
-
-    <section class="vc-section vc-surface-subtle" aria-labelledby="career-title">
-      <div class="vc-container site-split">
-        <div class="site-section-head">
-          <h2 id="career-title">Career</h2>
-          <p class="vc-text-muted">I started in the Deutsche Telekom Group as a dual student and later worked as a Deal Manager, so I look at every data and AI initiative from both the technical and the business side.</p>
-        </div>
-        <ol class="vc-timeline site-timeline">
-          <li class="vc-timeline__item--done">
-            <span class="vc-timeline__date">2017–2020</span>
-            <p class="vc-timeline__title">Dual student</p>
-            <p class="vc-timeline__text">T-Systems (Road Charging &amp; Telematics) and Telekom Innovation Laboratories (Innovation Strategy Support)</p>
-          </li>
-          <li class="vc-timeline__item--done">
-            <span class="vc-timeline__date">2021–2022</span>
-            <p class="vc-timeline__title">Deal Manager</p>
-            <p class="vc-timeline__text">Deutsche Telekom Individual Solutions &amp; Products</p>
-          </li>
-          <li class="vc-timeline__item--done">
-            <span class="vc-timeline__date">2022–2024</span>
-            <p class="vc-timeline__title">Business Analyst, Data Science &amp; AI</p>
-            <p class="vc-timeline__text">Detecon International</p>
-          </li>
-          <li class="vc-timeline__item--done">
-            <span class="vc-timeline__date">2024–2026</span>
-            <p class="vc-timeline__title">Consultant, Data Science &amp; AI</p>
-            <p class="vc-timeline__text">Detecon International</p>
-          </li>
-          <li class="vc-timeline__item--current">
-            <span class="vc-timeline__date">Since 2026</span>
-            <p class="vc-timeline__title">Senior Consultant, Data Science &amp; AI</p>
-            <p class="vc-timeline__text">Detecon International</p>
-          </li>
+      <div class="site-part__body">
+        <ol class="vc-timeline">
+          <li class="vc-timeline__item--current"><span class="vc-timeline__date">Since 2026</span><p class="vc-timeline__title">Senior Consultant, Data Science &amp; AI</p><p class="vc-timeline__text">Detecon International</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">2024–2026</span><p class="vc-timeline__title">Consultant, Data Science &amp; AI</p><p class="vc-timeline__text">Detecon International</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">2022–2024</span><p class="vc-timeline__title">Business Analyst, Data Science &amp; AI</p><p class="vc-timeline__text">Detecon International</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">2021–2022</span><p class="vc-timeline__title">Deal Manager</p><p class="vc-timeline__text">Deutsche Telekom Individual Solutions &amp; Products</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">2017–2020</span><p class="vc-timeline__title">Dual student</p><p class="vc-timeline__text">T-Systems (Road Charging &amp; Telematics) and Telekom Innovation Laboratories (Innovation Strategy Support)</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="vc-section" aria-labelledby="education-title">
-      <div class="vc-container">
-        <div class="site-section-head">
-          <h2 id="education-title">Education &amp; recognition</h2>
-        </div>
-        <div class="vc-grid vc-grid--2">
-          <section class="vc-card" aria-labelledby="degrees-title">
-            <div class="vc-card__body">
-              <h3 class="vc-card__title site-panel-title" id="degrees-title">Education</h3>
-              <ul class="vc-list vc-list--ring site-facts">
-                <li><span class="site-fact__title">MBA, Artificial Intelligence &amp; Data Science</span><span class="site-fact__sub">IU International University of Applied Sciences · English-language programme alongside consulting, in progress</span></li>
-                <li><span class="site-fact__title">M.Sc. Big Data &amp; Business Analytics</span><span class="site-fact__sub">FOM University of Applied Sciences · Top graduate, 2023</span></li>
-                <li><span class="site-fact__title">B.Sc. Business Informatics</span><span class="site-fact__sub">FOM University of Applied Sciences</span></li>
-              </ul>
-            </div>
-          </section>
-          <section class="vc-card" aria-labelledby="recognition-title">
-            <div class="vc-card__body">
-              <h3 class="vc-card__title site-panel-title" id="recognition-title">Recognition</h3>
-              <ul class="vc-list vc-list--ring site-facts">
-                <li><span class="site-fact__title">T-Systems Talent Program 26/27</span><span class="site-fact__sub">T-Systems · Sep 2026 · Participant in the 2026/27 cohort</span></li>
-                <li><span class="site-fact__title">Top Graduate, M.Sc. Big Data &amp; Business Analytics</span><span class="site-fact__sub">FOM University of Applied Sciences · Dec 2023 · Earned while working full-time at Deutsche Telekom and Detecon</span></li>
-              </ul>
-            </div>
-          </section>
-        </div>
+    <!-- Degrees, universities and honours are names: they stand as their holders write them
+         (data-vc-verbatim tells Vici's short-form check so). -->
+    <section class="site-part" id="education" aria-labelledby="education-title">
+      <div class="site-part__head">
+        <h2 id="education-title">Education &amp; recognition</h2>
+      </div>
+      <div class="site-part__body">
+        <section class="site-facts-group" aria-labelledby="degrees-title">
+          <h3 id="degrees-title">Education</h3>
+          <ul class="site-facts">
+            <li><span class="site-fact__title" data-vc-verbatim>MBA, Artificial Intelligence &amp; Data Science</span><span class="site-fact__sub"><span data-vc-verbatim>IU International University of Applied Sciences</span> · English-language programme alongside consulting, in progress</span></li>
+            <li><span class="site-fact__title" data-vc-verbatim>M.Sc. Big Data &amp; Business Analytics</span><span class="site-fact__sub"><span data-vc-verbatim>FOM University of Applied Sciences</span> · Top graduate, 2023</span></li>
+            <li><span class="site-fact__title" data-vc-verbatim>B.Sc. Business Informatics</span><span class="site-fact__sub"><span data-vc-verbatim>FOM University of Applied Sciences</span></span></li>
+          </ul>
+        </section>
+        <section class="site-facts-group" aria-labelledby="recognition-title">
+          <h3 id="recognition-title">Recognition</h3>
+          <ul class="site-facts">
+            <li><span class="site-fact__title" data-vc-verbatim>T-Systems Talent Program 26/27</span><span class="site-fact__sub">T-Systems · Sep 2026 · Participant in the 2026/27 cohort</span></li>
+            <li><span class="site-fact__title" data-vc-verbatim>Top Graduate, M.Sc. Big Data &amp; Business Analytics</span><span class="site-fact__sub"><span data-vc-verbatim>FOM University of Applied Sciences</span> · Dec 2023 · Earned while working full-time at Deutsche Telekom and Detecon</span></li>
+          </ul>
+        </section>
       </div>
     </section>
 
     <!-- The PDFs in documents/, one row each in Vici's list group. The download attribute saves the
          file instead of opening it. Each row states the file's language, pages and size: when a PDF
          changes, see README.md. -->
-    <section class="vc-section vc-surface-subtle" id="documents" aria-labelledby="documents-title">
-      <div class="vc-container site-split">
-        <div class="site-section-head">
-          <h2 id="documents-title">CV &amp; project overview</h2>
-          <p class="vc-text-muted">My CV and a detailed overview of my client projects since 2022, both in English and German. The overview gives my role and results in each project, with clients anonymised by industry.</p>
-        </div>
+    <section class="site-part" id="documents" aria-labelledby="documents-title">
+      <div class="site-part__head">
+        <h2 id="documents-title">Curriculum vitae &amp; project overview</h2>
+        <p>My curriculum vitae (CV) and a detailed overview of my client projects since 2022, both in English and German, each a PDF (Portable Document Format) file. The overview gives my role and results in each project, with clients anonymised by industry.</p>
+      </div>
+      <div class="site-part__body">
         <ul class="vc-list-group site-documents">
-          <li><a class="vc-list-item" href="documents/Victor_Pflueger_CV.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV</span><span>English · PDF · 2 pages · 88&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
-          <li><a class="vc-list-item" href="documents/Victor_Pflueger_CV_no-photo.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV without photo</span><span>English · PDF · 2 pages · 28&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
-          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Lebenslauf.pdf" download hreflang="de" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span><span lang="de">Lebenslauf</span></span><span>German · PDF · 2 pages · 89&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
-          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Project-Overview.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>Project overview</span><span>English · PDF · 5 pages · 45&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
-          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Projektuebersicht.pdf" download hreflang="de" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span><span lang="de">Projektübersicht</span></span><span>German · PDF · 5 pages · 47&nbsp;KB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+          <li><a class="vc-list-item" href="documents/Victor_Pflueger_CV.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV</span><span>English · PDF · 2 pages · 88&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+          <li><a class="vc-list-item" href="documents/Victor_Pflueger_CV_no-photo.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>CV without photo</span><span>English · PDF · 2 pages · 28&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Lebenslauf.pdf" download hreflang="de" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span><span lang="de">Lebenslauf</span></span><span>German · PDF · 2 pages · 89&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Project-Overview.pdf" download hreflang="en" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span>Project overview</span><span>English · PDF · 5 pages · 45&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
+          <li><a class="vc-list-item" href="documents/Victor_Pflueger_Projektuebersicht.pdf" download hreflang="de" type="application/pdf"><span class="vc-list-item__text"><span><span class="vc-visually-hidden">Download </span><span lang="de">Projektübersicht</span></span><span>German · PDF · 5 pages · 47&nbsp;kB</span></span><span class="vc-icon vc-icon--download" aria-hidden="true"></span></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="vc-section site-contact" aria-labelledby="contact-title" data-theme="dark">
-      <div class="vc-container vc-container--narrow">
-        <h2 id="contact-title">Let’s talk</h2>
-        <p class="vc-lead site-contact__lead">Working out where data and AI can make a measurable difference in your organisation? Send me a message on LinkedIn.</p>
-        <div class="vc-cluster site-contact__actions">
-          <a class="vc-button vc-button--lg vc-button--secondary" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">Message me on LinkedIn</a>
-          <a class="vc-button vc-button--lg vc-button--ghost" href="https://github.com/VictorPflueger" rel="me"><svg class="vc-platform-mark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a>
-        </div>
+    <!-- The close on the merlot field. The profile links are Victor's own, so they take rel="me". -->
+    <section class="site-close vc-band" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s talk</h2>
+      <p>Working out where data and AI can make a measurable difference in your organisation? Send me a message on LinkedIn.</p>
+      <div class="vc-cluster">
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">Message me on LinkedIn</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="vc-platform-mark" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a>
       </div>
     </section>
   </main>
 
-  <footer class="vc-footer vc-footer--brand">
-    <div class="vc-container">
+  <footer class="vc-footer site-footer">
+    <div class="vc-container vc-container--wide">
       <div class="vc-footer__grid">
         <div>
           <p class="vc-footer__title">Victor Pflüger</p>
@@ -292,6 +248,9 @@
         </div>
       </div>
       <div class="vc-footer__bottom">
+        <span>© 2026 Victor Pflüger</span>
+        <span><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>No cookies, no tracking, nothing loaded from other sites.</span>
+        <span>Built with <a href="https://victorpflueger.github.io/ViciDesign/index.html">Vici</a></span>
         <p class="vc-byline">
           <span class="vc-byline__label">Built by</span>
           <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
@@ -301,13 +260,10 @@
             <span class="vc-visually-hidden"> on LinkedIn</span>
           </a>
           <span class="vc-tooltip-anchor">
-            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
+            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
             <span class="vc-tooltip" aria-hidden="true">Website</span>
           </span>
         </p>
-        <span>© 2026 Victor Pflüger</span>
-        <span class="site-footer-note"><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>No cookies, no tracking, nothing loaded from other sites.</span>
-        <span>Built with <a href="https://victorpflueger.github.io/ViciDesign/index.html">Vici</a></span>
       </div>
     </div>
   </footer>

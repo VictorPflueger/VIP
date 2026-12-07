@@ -1,5 +1,6 @@
-/* Prototypes, demos and tech-showcases: the cards on prototypes.html. The page has two parts (see
- * group below); within each part, the cards keep the order listed here.
+/* Prototypes, demos and tech-showcases: the cards on prototypes.html, and the rows of Exhibit 1 on the
+ * home page. The prototypes page has two parts (see group below); within each part, the cards keep the
+ * order listed here.
  *
  * TO ADD A PROTOTYPE, DEMO OR TECH-SHOWCASE: copy one block from { to }, paste it where the card
  * should appear in its part (the functional cards come first, the methodological ones last, after
@@ -7,30 +8,31 @@
  * block.
  *
  *   name         Card title.                                                         (required)
- *   kind         What it is: "prototype", "demo" or "showcase"; shown as a tag in its   (optional)
- *                colour (lilac, fjord or teal), and the card's hint reads "Open the
- *                prototype", "Open the demo" or "Open the showcase". Without a kind,
- *                the card is a prototype.
+ *   kind         What it is: "prototype", "demo" or "showcase"; shown as the card's     (optional)
+ *                first tag, and the card's hint reads "Open the prototype", "Open the
+ *                demo" or "Open the showcase". Without a kind, the card is a prototype.
  *   group        Which part of the page the card sits in: "functional" (under          (optional)
  *                "Functional prototypes, demos & tech-showcases") or "methodological"
  *                (under "Methodological prototypes & tools"). Without a group, the
  *                card is functional.
- *   subtitle     One line under the title.                                           (optional)
+ *   subtitle     One line under the title, also shown in the home page's Exhibit 1.   (optional)
  *   description  One or two short sentences.                                         (required)
  *   url          Where a click on the card leads: the live version.                  (required)
  *   code         Link to the source code, shown as a second link on the card.        (optional)
- *   icon         A Vici icon, shown in a hexagon in the kind's colour, e.g. "search",   (optional)
- *                "clock" or "layers" (all icons: Vici's docs, Guidelines → Icons).
- *                A picture in images/prototypes/ shows the prototype's own image instead,
- *                cropped to the same hexagon (so keep its subject in the middle).
- *                Without an icon, the hexagon shows the name's first letter.
- *   tags         A few keywords, shown as tags.                                      (optional)
+ *   icon         The prototype's page icon: the Vici icon in its band or favicon,     (optional)
+ *                read from its own repository, e.g. "search", "clock" or "layers"
+ *                (all icons: Vici's docs, Guidelines → Icons). Where a prototype is still
+ *                on Vici 1.x, write its icon's 2.0 name (README.md lists the three renames).
+ *                A picture in images/prototypes/ also works; it is shown as it is.
+ *                Without an icon, the card shows none.
+ *   tags         A few keywords, shown as tags. The last one is the card's topic,      (optional)
+ *                which groups it in the home page's Exhibit 1.
  *   note         A short practical note, e.g. how to try it or what data it uses.    (optional)
  *
- * Save the file and reload the page: the card appears, and the counter on the home page updates.
- * Pictures have to sit in this site's own folder (images/prototypes/), because the pages load
- * nothing from other sites. If a card does not appear, the browser console (F12) says which value
- * is missing.
+ * Save the file and reload the page: the card appears, and the home page's exhibit and counter
+ * update. Pictures have to sit in this site's own folder (images/prototypes/), because the pages
+ * load nothing from other sites. If a card does not appear, the browser console (F12) says which
+ * value is missing.
  */
 window.PROTOTYPES = [
   {
@@ -51,7 +53,7 @@ window.PROTOTYPES = [
     description: "An AI agent that detects supply chain disruptions, works out which plant stops when and what it costs, and proposes costed responses for your approval.",
     url: "https://victorpflueger.github.io/supply-chain-navigator/",
     code: "https://github.com/VictorPflueger/supply-chain-navigator",
-    icon: "globe-hex",
+    icon: "globe",
     tags: ["Agentic AI", "Supply chain"],
     note: "Free simulation, no API key needed. Fictional company, no client data.",
   },
@@ -106,7 +108,7 @@ window.PROTOTYPES = [
     description: "An AI agent finds who makes and who runs each building block of a German public service, with a source for every finding. Code scores it per layer of the Deutschland-Stack and compares it with similar services.",
     url: "https://victorpflueger.github.io/sovereigntyassessment/",
     code: "https://github.com/VictorPflueger/sovereigntyassessment",
-    icon: "honeycomb",
+    icon: "grid",
     tags: ["Agentic AI", "Public sector"],
     note: "Free simulation, no API key needed. Indicative scores, not an official assessment.",
   },
