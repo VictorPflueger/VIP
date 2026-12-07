@@ -71,7 +71,7 @@
 /* the two figures that count a page are links to it: the whole figure is the target */
 .site-stat-link { display: block; color: inherit; text-decoration: none; }
 .site-stat-link > span { display: block; }
-.site-stat-link .vc-stat__label { text-decoration: underline; text-decoration-color: var(--vc-border); text-underline-offset: 0.2em; }
+.site-stat-link .vc-stat__label { text-decoration: underline; text-decoration-color: var(--vc-border); text-underline-offset: 0.2em; transition: text-decoration-color var(--vc-duration-quick) var(--vc-ease-standard); }
 .site-stat-link:hover .vc-stat__label { text-decoration-color: currentColor; }
 
 /* ---- the parts (home) -------------------------------------------------------------------------- */
