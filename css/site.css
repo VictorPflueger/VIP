@@ -25,6 +25,9 @@
 
 /* ---- header ------------------------------------------------------------------------------------ */
 
+/* the brand is a target of 40 px, like every target on this site */
+.vc-header__brand { min-height: var(--vc-control-md); }
+
 /* Between 768 and 1023 px the navigation shows only the first word of the two long page names. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .site-nav-more { display: none; }

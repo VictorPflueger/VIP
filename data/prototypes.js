@@ -21,8 +21,8 @@
  *   code         Link to the source code, shown as a second link on the card.        (optional)
  *   icon         The prototype's page icon: the Vici icon in its band or favicon,     (optional)
  *                read from its own repository, e.g. "search", "clock" or "layers"
- *                (all icons: Vici's docs, Guidelines → Icons). Vici 2.0 renamed three:
- *                write "square" for hexagon, "grid" for honeycomb, "globe" for globe-hex.
+ *                (all icons: Vici's docs, Guidelines → Icons). Where a prototype is still
+ *                on Vici 1.x, write its icon's 2.0 name (README.md lists the three renames).
  *                A picture in images/prototypes/ also works; it is shown as it is.
  *                Without an icon, the card shows none.
  *   tags         A few keywords, shown as tags. The last one is the card's topic,      (optional)

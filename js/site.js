@@ -262,6 +262,9 @@
   function prototypeCard(item) {
     var li = el("li");
     var card = el("article", "vc-card vc-card--interactive");
+    // The card's words are the prototype's own, written as its page and README write them, short forms and
+    // product names included (SWOT, PESTEL, API); data-vc-verbatim tells Vici's short-form check so.
+    card.setAttribute("data-vc-verbatim", "");
     li.appendChild(card);
     var body = el("div", "vc-card__body");
 
@@ -359,6 +362,7 @@
         }
         var td = el("td");
         var row = el("div", "site-proto-row");
+        row.setAttribute("data-vc-verbatim", "");   // the prototype's own name and subtitle, as on its card
         var link = el("a", null, item.name);
         link.href = item.url;
         row.appendChild(link);
@@ -429,10 +433,11 @@
      no label over a heading. */
   function articleCard(item) {
     var card = el("li", "vc-card vc-card--interactive site-entry");
+    // titles, publishers and summaries as the publication words them (T-Systems, DIGITAL X, APEX)
+    card.setAttribute("data-vc-verbatim", "");
     var body = el("div", "vc-card__body");
 
-    // titles are quoted as published and often long: Inter (Vici's h5 style), as Bricolage is for
-    // short headlines of a line or two
+    // titles are quoted as published and often long: the text face at h5's size, not the serif
     var title = el("h3", "vc-card__title vc-h5");
     var link = el("a", "vc-card__link", item.title);
     link.href = item.url;
