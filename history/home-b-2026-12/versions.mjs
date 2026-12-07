@@ -2,7 +2,7 @@
 // home page's styles; Vici's files keep theirs. Negative control: main before this change fails.
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-const NEW = '20261207b';
+const NEW = '20261207c';
 const check = (read) => {
   const bad = [];
   for (const p of ['index.html', 'prototypes.html', 'articles.html']) {
@@ -15,6 +15,6 @@ const check = (read) => {
   return bad;
 };
 const now = check((p) => readFileSync(p, 'utf8'));
-const base = check((p) => execSync(`git show 3251d4b:${p}`, { encoding: 'utf8' }));
-if (!base.length) now.push('negative control: main before the change passes');
+const base = check((p) => execSync(`git show c7e7040:${p}`, { encoding: 'utf8' }));
+if (!base.length) now.push('negative control: main before the change (c7e7040) passes');
 console.log(now.length ? now.join('\n') : 'VERSIONS OK');
