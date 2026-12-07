@@ -37,10 +37,10 @@
 /* ---- the cover (home) --------------------------------------------------------------------------- */
 
 /* A deck's title slide on the merlot field, filling the first view under the header: who Victor is, the
-   claim and the two ways on at the left, the portrait filling the right side to the window's edge, and a
-   row of three facts closing the slide. The words start where the band's do. */
+   claim and the two ways on at the left, three short facts under them, and the portrait filling the right side
+   to the window's edge and the slide's foot. The words start where the band's do. */
 .site-cover {
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 0;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: 0;
   min-height: calc(100dvh - var(--vc-band-height)); padding: 0 0 0 var(--site-edge);
 }
 .site-cover__in {
@@ -54,13 +54,14 @@
 .site-cover .site-cover__lead { max-width: 44ch; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
 .site-cover__photo { position: relative; margin: 0; min-height: 20rem; }
 .site-cover__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* three facts under the actions, quiet and on one line each, over a hairline: who he is, not the work */
 .site-cover__facts {
-  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0;
-  padding: 0 var(--site-edge) 0 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-on-band-muted);
+  display: grid; gap: var(--vc-space-2); margin: var(--vc-space-2) 0 0; padding: var(--vc-space-5) 0 0; list-style: none;
+  border-top: var(--vc-stroke-thin) solid var(--vc-on-band-muted); color: var(--vc-on-band-muted);
 }
-.site-cover__facts > li { margin: 0; padding: var(--vc-space-5) var(--vc-space-6) var(--vc-space-6) 0; color: var(--vc-on-band-muted); }
+.site-cover__facts > li { display: flex; align-items: flex-start; gap: var(--vc-space-3); margin: 0; }
 .site-cover__facts > li::before { display: none; }
-.site-cover__facts strong { display: block; color: var(--vc-on-band); font-family: var(--vc-font-display); font-size: var(--vc-font-size-2xl); font-weight: var(--vc-weight-semibold); }
+.site-cover__facts .vc-icon { flex: none; margin-top: 0.2em; }
 
 /* ---- About me (home) ------------------------------------------------------------------------------ */
 
@@ -190,19 +191,15 @@
 
 @media (max-width: 999.98px) {
   /* the portrait first, as a wide picture, then the words and the facts at the page's gutter */
-  .site-cover { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; padding: 0; }
+  .site-cover { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; }
   .site-cover__photo { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
   .site-cover__in { padding: var(--vc-space-10) var(--site-g); }
-  .site-cover__facts { padding-inline: var(--site-g); }
   .site-part { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-8); }
   .site-part__head,
   .site-part__body { padding-inline: 0; }
 }
 @media (max-width: 39.99em) {
   .site-cover .vc-claim { font-size: var(--vc-font-size-4xl); }
-  .site-cover__facts { grid-template-columns: minmax(0, 1fr); }
-  .site-cover__facts > li { padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-on-band-muted); }
-  .site-cover__facts > li:last-child { border-bottom: 0; }
   .site-close h2 { font-size: var(--vc-font-size-5xl); }
 }
 

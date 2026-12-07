@@ -86,7 +86,7 @@ How to rerun: as history/GATES.md says (../ViciDesign at bc5a0e6, ../protos with
   EXPECT: GATE no-images OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=6d38cd1eac22b89e6dc609bcc2aaefea090450f875c45e4bcd6f7565fab7f92e; exit=0; EXPECT=matched; output-sha256=259ea46155d400c2aa18720d8ebfaeb34dff4bbed469677f69f8983b3eac576b; output-bytes=18; shell=/bin/sh; cwd=/home/user/VIP; path=73edb62e7b34/16 entries
 
-- [x] G17: the three pages ask for site.css, site.js and the data with ?v=20261207b and for Vici's files with ?v=2.0.0-bc5a0e6
+- [x] G17: the three pages ask for site.css, site.js and the data with ?v=20261207c and for Vici's files with ?v=2.0.0-bc5a0e6
   CHECK: node history/home-b-2026-12/versions.mjs
   EXPECT: VERSIONS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=f5465ac935de99c7ff0129520116e53314543fa9bdf01a551fcb6250f1edb8ea; exit=0; EXPECT=matched; output-sha256=14833b175a4a2174b34b59e5f34e7283a8e3af0249133d061eb7383c1c98cdac; output-bytes=12; shell=/bin/sh; cwd=/home/user/VIP; path=73edb62e7b34/16 entries

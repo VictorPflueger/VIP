@@ -19,15 +19,15 @@
   <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. vici-theme.js sets the
        reader's light or dark choice before the page is drawn. -->
   <link rel="stylesheet" href="vici/dist/vici.min.css?v=2.0.0-bc5a0e6">
-  <link rel="stylesheet" href="css/site.css?v=20261207b">
+  <link rel="stylesheet" href="css/site.css?v=20261207c">
   <script src="vici/dist/vici-theme.js?v=2.0.0-bc5a0e6"></script>
   <script src="vici/dist/vici.js?v=2.0.0-bc5a0e6" defer></script>
 
   <!-- The lists live in the data files: plain scripts that set window globals, so the pages also
        work when opened straight from disk. js/site.js turns them into the key figures and the latest articles. -->
-  <script src="data/prototypes.js?v=20261207b" defer></script>
-  <script src="data/articles.js?v=20261207b" defer></script>
-  <script src="js/site.js?v=20261207b" defer></script>
+  <script src="data/prototypes.js?v=20261207c" defer></script>
+  <script src="data/articles.js?v=20261207c" defer></script>
+  <script src="js/site.js?v=20261207c" defer></script>
 
   <script type="application/ld+json">
   {
@@ -70,8 +70,8 @@
 
   <main id="main" tabindex="-1">
     <!-- The cover, a deck's title slide on the merlot field that fills the first view: who Victor is, the
-         claim with its point under the highlighter, the two ways on, and the portrait filling the right
-         side. No prototype appears here: the home page is about Victor, the work has its own page. To
+         claim with its point under the highlighter, the two ways on, three short facts, and the portrait
+         filling the right side. No prototype appears here: the home page is about Victor, the work has its own page. To
          change the photo, see README.md. -->
     <section class="site-cover vc-band" aria-labelledby="claim">
       <div class="site-cover__in">
@@ -82,13 +82,13 @@
           <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me">Connect on LinkedIn</a>
           <a class="vc-button vc-button--secondary vc-button--lg" href="#documents">Read my curriculum vitae</a>
         </div>
+        <ul class="site-cover__facts">
+          <li><span class="vc-icon vc-icon--pin" aria-hidden="true"></span>Berlin, working in German and English</li>
+          <li><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>Data and AI from both the technical and the business side</li>
+          <li><span class="vc-icon vc-icon--book" aria-hidden="true"></span><span><span data-vc-verbatim>MBA</span> in Artificial Intelligence &amp; Data Science, in progress</span></li>
+        </ul>
       </div>
       <figure class="site-cover__photo"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></figure>
-      <ul class="site-cover__facts">
-        <li><strong>Berlin</strong>working in German and English</li>
-        <li><strong>Both sides</strong>business and technology</li>
-        <li><strong><span data-vc-verbatim>MBA</span> in progress</strong>Artificial Intelligence &amp; Data Science</li>
-      </ul>
     </section>
 
     <!-- About me: how Victor came to this work and what he does now, with one sentence pulled out. -->
