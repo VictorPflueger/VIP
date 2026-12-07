@@ -166,6 +166,11 @@ python -m http.server 8000
 Every later push to `main` updates the site. The empty `.nojekyll` file tells GitHub to publish the
 files as they are.
 
+**Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261207` for `css/site.css`,
+`js/site.js` and the two data files. When you change one of those files, change its `?v=` on all three
+pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
+
 **Own domain.** Under **Settings → Pages → Custom domain**, enter the domain and add the DNS records
 GitHub lists there at your registrar. A Pages site has one custom domain; to use both a `.com` and a
 `.de` address, make one the custom domain and forward the other to it at the registrar. The site's
@@ -247,8 +252,9 @@ The look is Vici's, and the site follows its guidelines:
 ### Update Vici
 
 `vici/README.md` names the commit the files come from and the command that copies a newer release.
-Copy `dist/` and `assets/` whole, keep `vici/README.md` in step, then run the checks below and look at
-the three pages in light and dark.
+Copy `dist/` and `assets/` whole, keep `vici/README.md` in step, change the `?v=` on the `vici/dist/`
+links of all three pages to the new release and commit, then run the checks below and look at the three
+pages in light and dark.
 
 ### Check the pages against Vici
 
