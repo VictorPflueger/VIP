@@ -105,7 +105,7 @@ window.PROTOTYPES = [
     name: "Sovereignty Assessment",
     kind: "prototype",
     subtitle: "Digital sovereignty of German public services",
-    description: "An AI agent finds who makes and who runs each building block of a German public service, with a source for every finding. Code scores it per layer of the Deutschland-Stack and compares it with similar services.",
+    description: "An AI agent finds who makes and who runs each building block of a German public service, with a source for every finding. Code scores it per layer of the Deutschland-Stack, shows each action's arithmetic and the open questions, with what an answer could change, and compares it with similar services.",
     url: "https://victorpflueger.github.io/sovereigntyassessment/",
     code: "https://github.com/VictorPflueger/sovereigntyassessment",
     icon: "grid",
