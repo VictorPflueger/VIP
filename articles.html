@@ -11,15 +11,16 @@
   <meta name="author" content="Victor Pflüger">
   <meta name="description" content="Articles, events and features by Victor Pflüger on data, agentic AI, physical AI and the EU AI Act.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Articles, events & features · Victor Pflüger">
+  <meta property="og:title" content="Articles, events &amp; features · Victor Pflüger">
   <meta property="og:description" content="Articles, events and features by Victor Pflüger on data, agentic AI, physical AI and the EU AI Act.">
   <title>Articles, events &amp; features · Victor Pflüger</title>
   <link rel="icon" href="vici/assets/logo/favicon.svg" type="image/svg+xml">
 
-  <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. -->
+  <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. vici-theme.js sets the
+       reader's light or dark choice before the page is drawn. -->
   <link rel="stylesheet" href="vici/dist/vici.min.css">
   <link rel="stylesheet" href="css/site.css">
-  <script src="js/theme.js"></script>
+  <script src="vici/dist/vici-theme.js"></script>
   <script src="vici/dist/vici.js" defer></script>
 
   <!-- The entries come from data/articles.js: add an article, event or feature there, not here. -->
@@ -31,11 +32,7 @@
 
   <header class="vc-header">
     <div class="vc-header__inner">
-      <a class="vc-header__brand" href="index.html">
-        <img class="vc-when-light" src="vici/assets/logo/vertex/color.svg" alt="" width="28" height="26">
-        <img class="vc-when-dark" src="vici/assets/logo/vertex/dark.svg" alt="" width="28" height="26">
-        Victor Pflüger
-      </a>
+      <a class="vc-header__brand" href="index.html"><img src="vici/assets/logo/vertex/dark.svg" alt="" width="29" height="26">Victor Pflüger</a>
       <nav class="vc-header__nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="prototypes.html">Prototypes<span class="site-nav-more">, demos &amp; tech-showcases</span></a>
@@ -55,22 +52,20 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="vc-section site-page-head">
-      <div class="vc-container">
-        <h1 class="vc-h2">Articles, events &amp; features</h1>
-        <p class="vc-lead">Where I write and speak about data and AI, newest first.</p>
-      </div>
-    </div>
-    <div class="vc-container vc-section site-page-body">
+    <section class="site-page-head vc-band" aria-labelledby="page-title">
+      <h1 id="page-title">Articles, events &amp; features</h1>
+      <p>Where I write and speak about data and AI, newest first.</p>
+    </section>
+    <div class="site-page-body">
       <div id="article-list"></div>
       <noscript>
-        <div class="vc-empty site-empty"><div class="vc-empty__art" aria-hidden="true"><span></span><span></span><span></span><span class="vc-icon vc-icon--book"></span></div><p class="vc-empty__title">This list needs JavaScript.</p><p class="vc-empty__text">My publications are also listed on <a href="https://www.linkedin.com/in/victorpflueger" rel="me">LinkedIn</a>.</p></div>
+        <div class="vc-empty"><div class="vc-empty__art" aria-hidden="true"><span class="vc-icon vc-icon--book"></span></div><p class="vc-empty__title">The list is built by a script, and scripts are switched off in your browser.</p><p class="vc-empty__text">My publications are also listed on <a href="https://www.linkedin.com/in/victorpflueger" rel="me">LinkedIn</a>.</p></div>
       </noscript>
     </div>
   </main>
 
-  <footer class="vc-footer vc-footer--brand">
-    <div class="vc-container">
+  <footer class="vc-footer site-footer">
+    <div class="vc-container vc-container--wide">
       <div class="vc-footer__grid">
         <div>
           <p class="vc-footer__title">Victor Pflüger</p>
@@ -93,6 +88,9 @@
         </div>
       </div>
       <div class="vc-footer__bottom">
+        <span>© 2026 Victor Pflüger</span>
+        <span><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>No cookies, no tracking, nothing loaded from other sites.</span>
+        <span>Built with <a href="https://victorpflueger.github.io/ViciDesign/index.html">Vici</a></span>
         <p class="vc-byline">
           <span class="vc-byline__label">Built by</span>
           <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
@@ -102,13 +100,10 @@
             <span class="vc-visually-hidden"> on LinkedIn</span>
           </a>
           <span class="vc-tooltip-anchor">
-            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
+            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
             <span class="vc-tooltip" aria-hidden="true">Website</span>
           </span>
         </p>
-        <span>© 2026 Victor Pflüger</span>
-        <span class="site-footer-note"><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>No cookies, no tracking, nothing loaded from other sites.</span>
-        <span>Built with <a href="https://victorpflueger.github.io/ViciDesign/index.html">Vici</a></span>
       </div>
     </div>
   </footer>

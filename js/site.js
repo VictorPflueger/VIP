@@ -1,24 +1,21 @@
-/* Victor Pflüger's website: builds the cards and key figures from data/prototypes.js and
- * data/articles.js.
+/* Victor Pflüger's website: builds the home page's Exhibit 1 and key figures, the prototype cards and
+ * the article entries from data/prototypes.js and data/articles.js.
  *
  * A plain script rather than a module, so the pages also work when opened straight from disk. Every
- * value from the data files goes into the page as text (textContent), never as markup, and the
- * cards are built from Vici's components (vici/dist/vici.min.css). An entry with a missing or
- * malformed value is left out with a warning in the browser console (F12), so one typo never
- * breaks a page.
+ * value from the data files goes into the page as text (textContent), never as markup, and everything
+ * is built from Vici 2.0's components (vici/dist/vici.min.css). An entry with a missing or malformed
+ * value is left out with a warning in the browser console (F12), so one typo never breaks a page.
  */
 (function () {
   "use strict";
 
-  /* The kinds of card on the Prototypes, demos and tech-showcases page: label, Vici icon, colour
-     and the card's hint. The kind is a category, so it takes a pastel family (Vici: category tags
-     use the families, status tags the semantic tones): lilac for prototypes, Vici's colour for
-     experimental work, fjord for demos, teal for tech-showcases. The card's hexagon cell has the
-     same colour as its tag. */
+  /* The kinds of card on the Prototypes, demos and tech-showcases page: the tag's word and the card's
+     hint. A kind is a category, so its tag is Vici's neutral tag with the word in it: colour is kept
+     for status and for the point. */
   var SHOWCASE_KINDS = {
-    prototype: { label: "Prototype",     icon: "cube", tone: "lilac", cta: "Open the prototype" },
-    demo:      { label: "Demo",          icon: "play", tone: "fjord", cta: "Open the demo" },
-    showcase:  { label: "Tech-showcase", icon: "eye",  tone: "teal",  cta: "Open the showcase" }
+    prototype: { label: "Prototype",     cta: "Open the prototype" },
+    demo:      { label: "Demo",          cta: "Open the demo" },
+    showcase:  { label: "Tech-showcase", cta: "Open the showcase" }
   };
 
   /* The parts of the Prototypes, demos and tech-showcases page, in the order they appear. A card's
@@ -131,33 +128,30 @@
     return list;
   }
 
-  /* A Vici hex-capsule tag, optionally coloured and with an icon. */
-  function tag(text, tone, iconName) {
-    var t = el("span", "vc-tag" + (tone ? " vc-tag--" + tone : ""));
+  /* A Vici tag: neutral for a category, or the info tone with an icon for a status (Upcoming). */
+  function tag(text, status, iconName) {
+    var t = el("span", "vc-tag" + (status ? " vc-tag--" + status : ""));
     if (iconName) t.appendChild(icon(iconName));
     t.appendChild(document.createTextNode(text));
     return t;
   }
 
   /* A second link in a card, such as "Source code" or "Also in German". Vici keeps it clickable
-     above the card's own link. It leaves the site, so it ends with Vici's external icon. */
+     above the card's own link. Links open in the same tab, so they carry no external icon. */
   function extraLink(url, text, hidden) {
-    var a = el("a", "vc-button vc-button--sm vc-button--ghost");
+    var a = el("a", "vc-button vc-button--ghost");
     a.href = url;
     a.appendChild(document.createTextNode(text));
     if (hidden) a.appendChild(hiddenText(hidden));
-    a.appendChild(icon("external"));
     return a;
   }
 
-  /* The hint at the bottom of a card that leads to another site: words and the external icon.
-     The card's own link carries the name for screen readers, so the hint is hidden from them. */
+  /* The hint at the bottom of a card: what a click on the card does, with Vici's arrow. The card's
+     own link carries the name for screen readers, so the hint is hidden from them. */
   function cardHint(text) {
     var hint = el("span", "site-card-cta", text);
     hint.setAttribute("aria-hidden", "true");
-    var ext = icon("external");
-    ext.classList.add("vc-icon--sm");   // like the "Source code" button's icon: about 1.15 × its text
-    hint.appendChild(ext);
+    hint.appendChild(icon("arrow-right"));
     return hint;
   }
 
@@ -239,43 +233,43 @@
     return item;
   }
 
-  /* The card's hexagon cell in the kind's colour, with a Vici icon or, without one, the first
-     letter of the name. */
-  function protoCell(item) {
-    var cell = el("span", "vc-cell vc-cell--xl vc-cell--" + item.kind.tone);
-    cell.setAttribute("aria-hidden", "true");
-    if (item.viciIcon) cell.appendChild(icon(item.viciIcon));
-    else {
-      cell.classList.add("site-proto__initial");
-      cell.textContent = item.name.charAt(0).toUpperCase();
+  /* The card's mark: the prototype's page icon on its own, large and in the text colour, as Vici 2.0
+     sets no icon in a coloured shape. Without an icon there is no mark: the title says the rest. */
+  function protoMark(item) {
+    if (item.viciIcon) {
+      var mark = icon(item.viciIcon);
+      mark.classList.add("vc-icon--xl");
+      return mark;
     }
-    return cell;
+    if (item.icon) {
+      // a prototype's own picture, shown as it is at the icon's size
+      var img = document.createElement("img");
+      img.className = "site-card-img";
+      img.src = item.icon;
+      img.alt = "";
+      img.width = 48;
+      img.height = 48;
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        warn("data/prototypes.js (" + item.name + ")", "the icon " + item.icon + " was not found", "the card shows no mark");
+        img.remove();
+      });
+      return img;
+    }
+    return null;
   }
 
   function prototypeCard(item) {
-    var card = el("li", "vc-card vc-card--interactive");
+    var li = el("li");
+    var card = el("article", "vc-card vc-card--interactive");
+    li.appendChild(card);
     var body = el("div", "vc-card__body");
 
-    var head = el("div", "site-proto__head");
-    if (item.icon) {
-      // a prototype's own picture, cropped to a hexagon of the cell's size (Vici's .vc-hex-img)
-      var img = document.createElement("img");
-      img.className = "vc-hex-img site-proto__icon";
-      img.src = item.icon;
-      img.alt = "";
-      img.width = 65;
-      img.height = 56;
-      img.decoding = "async";
-      img.addEventListener("error", function () {
-        warn("data/prototypes.js (" + item.name + ")", "the icon " + item.icon + " was not found", "the initial is shown instead");
-        img.replaceWith(protoCell(item));
-      });
-      head.appendChild(img);
-    } else {
-      head.appendChild(protoCell(item));
-    }
-    var titles = el("div", "site-proto__titles");
-    // an h3 under its part's h2 heading; Vici's .vc-card__title sets the look, so it looks as before
+    var head = el("div", "site-card-head");
+    var mark = protoMark(item);
+    if (mark) head.appendChild(mark);
+    var titles = el("div");
+    // an h3 under its part's h2 heading
     var title = el("h3", "vc-card__title");
     var link = el("a", "vc-card__link", item.name);
     link.href = item.url;
@@ -291,7 +285,7 @@
     var tags = el("ul", "vc-cluster vc-cluster--sm site-tags");
     tags.setAttribute("aria-label", "Kind and topics");
     var kindItem = el("li");
-    kindItem.appendChild(tag(item.kind.label, item.kind.tone, item.kind.icon));
+    kindItem.appendChild(tag(item.kind.label));
     tags.appendChild(kindItem);
     item.tags.forEach(function (t) {
       var li = el("li");
@@ -312,7 +306,7 @@
     foot.appendChild(cardHint(item.kind.cta));
     if (item.code) foot.appendChild(extraLink(item.code, "Source code", " of " + item.name + " on " + siteName(item.code)));
     card.appendChild(foot);
-    return card;
+    return li;
   }
 
   /* One part per group, in the order of GROUPS: a section labelled by its heading, holding the
@@ -326,8 +320,8 @@
     Object.keys(GROUPS).forEach(function (key) {
       var cards = items.filter(function (item) { return item.group === key; });
       if (!cards.length) return;
-      var section = el("section", "site-proto-group");
-      var heading = el("h2", "vc-h3 site-proto-group__title", GROUPS[key].heading);
+      var section = el("section", "site-group");
+      var heading = el("h2", "vc-h3", GROUPS[key].heading);
       heading.id = key;
       section.setAttribute("aria-labelledby", heading.id);
       section.appendChild(heading);
@@ -335,6 +329,44 @@
       cards.forEach(function (item) { list.appendChild(prototypeCard(item)); });
       section.appendChild(list);
       root.appendChild(section);
+    });
+  }
+
+  /* Exhibit 1 on the home page: every card by topic, a card's topic being its last tag. Topics keep the
+     order in which the data file first names them; within a topic, the cards keep the file's order. */
+  function renderWork(tbody, items) {
+    tbody.textContent = "";
+    var topics = [];
+    var byTopic = {};
+    items.forEach(function (item) {
+      var topic = item.tags.length ? item.tags[item.tags.length - 1] : "Other";
+      if (!byTopic[topic]) { byTopic[topic] = []; topics.push(topic); }
+      byTopic[topic].push(item);
+    });
+    topics.forEach(function (topic) {
+      byTopic[topic].forEach(function (item, index) {
+        var tr = el("tr");
+        if (index === 0) {
+          tr.className = "site-topic-first";
+          var th = el("th", null, topic);
+          if (byTopic[topic].length > 1) {
+            th.scope = "rowgroup";
+            th.rowSpan = byTopic[topic].length;
+          } else {
+            th.scope = "row";
+          }
+          tr.appendChild(th);
+        }
+        var td = el("td");
+        var row = el("div", "site-proto-row");
+        var link = el("a", null, item.name);
+        link.href = item.url;
+        row.appendChild(link);
+        if (item.subtitle) row.appendChild(el("span", null, item.subtitle));
+        td.appendChild(row);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
     });
   }
 
@@ -418,7 +450,7 @@
     time.appendChild(document.createTextNode(formatDate(item.date)));
     meta.appendChild(time);
     if (item.place) meta.appendChild(metaItem("pin", item.place));
-    if (item.language) meta.appendChild(metaItem("globe-hex", "In " + item.language));
+    if (item.language) meta.appendChild(metaItem("globe", "In " + item.language));
     body.appendChild(meta);
 
     if (item.description) body.appendChild(el("p", null, item.description));
@@ -451,8 +483,8 @@
       group.items.push(item);
     });
     groups.forEach(function (group) {
-      var section = el("section", "site-year-group");
-      var heading = el("h2", "site-year", String(group.year));
+      var section = el("section", "site-year");
+      var heading = el("h2", "vc-h3", String(group.year));
       heading.id = "year-" + group.year;
       section.setAttribute("aria-labelledby", heading.id);
       section.appendChild(heading);
@@ -465,14 +497,11 @@
 
   /* ---- shared ----------------------------------------------------------------------------- */
 
-  /* Vici's empty state: a cluster of hexagon cells, what is missing and where to look instead. */
+  /* Vici's empty state: its icon, what is missing and where to look instead. */
   function emptyNote(iconName, title, before, linkText, linkUrl) {
-    var note = el("div", "vc-empty site-empty");
+    var note = el("div", "vc-empty");
     var art = el("div", "vc-empty__art");
     art.setAttribute("aria-hidden", "true");
-    art.appendChild(el("span"));
-    art.appendChild(el("span"));
-    art.appendChild(el("span"));
     art.appendChild(icon(iconName));
     note.appendChild(art);
     note.appendChild(el("p", "vc-empty__title", title));
@@ -498,6 +527,8 @@
       var prototypes = rawPrototypes.map(checkPrototype).filter(Boolean);
       var prototypeRoot = document.getElementById("prototype-list");
       if (prototypeRoot) renderPrototypes(prototypeRoot, prototypes);
+      var workRows = document.getElementById("work-rows");
+      if (workRows) renderWork(workRows, prototypes);
       setText('[data-count="prototypes"]', String(prototypes.length));
     }
 
