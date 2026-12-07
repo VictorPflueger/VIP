@@ -1,4 +1,8 @@
-Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+Source Code Pro
+
+Files in this folder: source-code-pro-latin.woff2, source-code-pro-latin-ext.woff2
+Source: @fontsource-variable/source-code-pro 5.3.1 on npm, subsets of Adobe's variable font
+Copyright: © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’. (as the font's own name table states it)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

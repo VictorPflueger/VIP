@@ -1,25 +1,17 @@
 # Vici, copied into this site
 
 These files come unchanged from Vici, Victor Pflüger's design system
-(<https://victorpflueger.github.io/ViciDesign/index.html>), version **2.0** before its release: commit
-`ddb0b95` on its main branch (`ddb0b951154aaa27320a702d5a435ec268b4998e`, 20 November 2026). Vici has no
-`v2.0.0` tag yet, and the `package.json` of that commit still says 1.0.0. Once the tag exists, copy the same
-files from it and update this paragraph.
+(<https://victorpflueger.github.io/ViciDesign/index.html>), version **2.0.0**: commit `bc5a0e6` on its
+main branch (`bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235`, 7 December 2026). Vici has no `v2.0.0` tag yet;
+its `package.json` and `dist/tokens.json` at that commit say 2.0.0. Once the tag exists, copy the same
+folders from it and update this paragraph.
+
 The site loads them from here rather than from a CDN, so every page is served from this site alone.
 
-| File here | What it is |
+| Folder or file here | What it is |
 |---|---|
-| `dist/vici.min.css` | Vici's stylesheet: tokens, light and dark theme, components, icons |
-| `dist/vici.js` | Vici's small script: theme toggle, mobile menu, tooltips |
-| `assets/fonts/*.woff2` | Bricolage Grotesque, Inter, JetBrains Mono and Vici Mask, as the stylesheet expects them |
-| `assets/fonts/OFL-*.txt` | The SIL Open Font License of each font family |
-| `assets/logo/favicon.svg` | The Vertex favicon |
-| `assets/logo/vertex/color.svg`, `dark.svg` | The Vertex symbol for light and dark headers |
-| `assets/marks/linkedin.png` | LinkedIn's [in] logo, as LinkedIn publishes it, also used in the byline |
-| `assets/marks/github.svg`, `OCTICONS-LICENSE` | GitHub's Invertocat from Octicons, inlined in the pages, with its licence |
-| `assets/marks/README.md` | Where the marks come from and how they may be used |
-| `assets/brand/portrait.jpg` | Victor's portrait, 640 × 640 px, in the middle of the home page's honeycomb |
-| `assets/brand/portrait-96.jpg` | The same portrait at 96 × 96 px, for the "Built by" byline at the foot of every page |
+| `dist/` | Vici's `dist/` folder as it is: the stylesheet (`vici.min.css`, and `vici.css` unminified), `vici-theme.js` (sets the reader's theme before the page is drawn), `vici.js` (theme button, phone menu, tooltips), the icon sprite and the tokens |
+| `assets/` | Vici's `assets/` folder as it is: Source Serif 4, Source Sans 3 and Source Code Pro with their licences, the Vertex logo and favicon, the platforms' marks, and Victor's portrait (`brand/portrait.jpg`, 640 × 640 px, and `brand/portrait-96.jpg` for the byline). It also holds files of Vici's own docs that this site doesn't use; they stay so the folder is an exact copy |
 | `LICENSE` | Vici's licence |
 
 Keep the folder structure: the stylesheet finds the fonts at `../assets/fonts/`.
@@ -28,6 +20,11 @@ Keep the folder structure: the stylesheet finds the fonts at `../assets/fonts/`.
 Open Font License; Victor Pflüger's name, portrait and logo are reserved for his own use; LinkedIn's
 and GitHub's logos belong to them.
 
-**Updating.** Copy the same files from a newer Vici release (its `dist/` and `assets/` folders and
-`LICENSE`) over these, and change the version and commit above. Then look at the three pages in
-light and dark: a new release may rename a class.
+**Updating.** From this site's folder, with a clone of the new release in `../ViciDesign`:
+
+```sh
+rm -rf vici/dist vici/assets && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/ && cp ../ViciDesign/LICENSE vici/
+```
+
+Then change the version and commit above, run the checks in `history/checks/README.md` and look at
+the three pages in light and dark: a new release may rename a class or an icon.

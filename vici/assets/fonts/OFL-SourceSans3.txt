@@ -1,4 +1,8 @@
-Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Source Sans 3
+
+Files in this folder: source-sans-3-latin.woff2, source-sans-3-latin-ext.woff2, source-sans-3-italic-latin.woff2, source-sans-3-italic-latin-ext.woff2
+Source: @fontsource-variable/source-sans-3 5.3.1 on npm, subsets of Adobe's variable font
+Copyright: © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’. (as the font's own name table states it)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

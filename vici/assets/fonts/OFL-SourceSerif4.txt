@@ -1,4 +1,8 @@
-Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Source Serif 4
+
+Files in this folder: source-serif-4-latin.woff2, source-serif-4-latin-ext.woff2
+Source: @fontsource-variable/source-serif-4 5.3.1 on npm, subsets of Adobe's variable font
+Copyright: © 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’. (as the font's own name table states it)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
