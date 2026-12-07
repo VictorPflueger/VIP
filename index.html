@@ -19,15 +19,15 @@
   <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. vici-theme.js sets the
        reader's light or dark choice before the page is drawn. -->
   <link rel="stylesheet" href="vici/dist/vici.min.css?v=2.0.0-bc5a0e6">
-  <link rel="stylesheet" href="css/site.css?v=20261207">
+  <link rel="stylesheet" href="css/site.css?v=20261207b">
   <script src="vici/dist/vici-theme.js?v=2.0.0-bc5a0e6"></script>
   <script src="vici/dist/vici.js?v=2.0.0-bc5a0e6" defer></script>
 
   <!-- The lists live in the data files: plain scripts that set window globals, so the pages also
-       work when opened straight from disk. js/site.js turns them into Exhibit 1 and the key figures. -->
-  <script src="data/prototypes.js?v=20261207" defer></script>
-  <script src="data/articles.js?v=20261207" defer></script>
-  <script src="js/site.js?v=20261207" defer></script>
+       work when opened straight from disk. js/site.js turns them into the key figures and the latest articles. -->
+  <script src="data/prototypes.js?v=20261207b" defer></script>
+  <script src="data/articles.js?v=20261207b" defer></script>
+  <script src="js/site.js?v=20261207b" defer></script>
 
   <script type="application/ld+json">
   {
@@ -69,40 +69,39 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="site-hero">
-      <!-- The cover, a deck's title slide on the merlot field: the portrait, the claim with its point under
-           the highlighter, who Victor is and the two ways on. To change the photo, see README.md. -->
-      <section class="site-cover vc-band" aria-labelledby="claim">
-        <div class="site-cover__in">
-          <div class="site-who">
-            <span class="vc-avatar vc-avatar--2xl"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-            <p class="site-who__text">I’m Victor Pflüger, Senior Consultant for Data Science &amp; Artificial Intelligence at Detecon International (Deutsche Telekom Group) in Berlin.</p>
-          </div>
-          <h1 class="vc-claim" id="claim">Data and AI only pay off once they reach <mark>everyday decisions</mark> and processes.</h1>
-          <p>I help organisations get there, with the right use cases, data they can trust and governance that holds up under the EU AI Act.</p>
-          <div class="vc-cluster">
-            <a class="vc-button vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me">Connect on LinkedIn</a>
-            <a class="vc-button vc-button--secondary vc-button--lg" href="prototypes.html">See my prototypes</a>
-          </div>
+    <!-- The cover, a deck's title slide on the merlot field that fills the first view: who Victor is, the
+         claim with its point under the highlighter, the two ways on, and the portrait filling the right
+         side. No prototype appears here: the home page is about Victor, the work has its own page. To
+         change the photo, see README.md. -->
+    <section class="site-cover vc-band" aria-labelledby="claim">
+      <div class="site-cover__in">
+        <p class="site-cover__role">I’m Victor Pflüger, Senior Consultant for Data Science &amp; Artificial Intelligence at Detecon International (Deutsche Telekom Group) in Berlin.</p>
+        <h1 class="vc-claim" id="claim">Data and AI only pay off once they reach <mark>everyday decisions</mark> and processes.</h1>
+        <p class="site-cover__lead">I help organisations get there, with the right use cases, data they can trust and governance that holds up under the EU AI Act.</p>
+        <div class="vc-cluster">
+          <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me">Connect on LinkedIn</a>
+          <a class="vc-button vc-button--secondary vc-button--lg" href="#documents">Read my curriculum vitae</a>
         </div>
-      </section>
+      </div>
+      <figure class="site-cover__photo"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></figure>
+      <ul class="site-cover__facts">
+        <li><strong>Berlin</strong>working in German and English</li>
+        <li><strong>Both sides</strong>business and technology</li>
+        <li><strong><span data-vc-verbatim>MBA</span> in progress</strong>Artificial Intelligence &amp; Data Science</li>
+      </ul>
+    </section>
 
-      <!-- Exhibit 1: every card of data/prototypes.js by topic (a card's last tag), built by js/site.js. -->
-      <section class="site-work" id="work" aria-label="Work">
-        <figure class="vc-exhibit">
-          <figcaption><span class="vc-exhibit__no">Exhibit 1</span><span data-count="prototypes">13</span> <span data-noun="prototypes">prototypes, demos and tech-showcases</span>, by topic</figcaption>
-          <div class="vc-table-wrap">
-            <table class="vc-table">
-              <thead><tr><th scope="col">Topic</th><th scope="col">Prototype</th></tr></thead>
-              <tbody id="work-rows">
-                <tr><td colspan="2">The list is built by a script, and scripts are switched off in your browser. The <a href="prototypes.html">prototypes page</a> names them all.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="vc-exhibit__source">Source: the cards on <a href="prototypes.html">Prototypes, demos &amp; tech-showcases</a>, each linking to its live prototype.</p>
-        </figure>
-      </section>
-    </div>
+    <!-- About me: how Victor came to this work and what he does now, with one sentence pulled out. -->
+    <section class="site-part" id="about" aria-labelledby="about-title">
+      <div class="site-part__head">
+        <h2 id="about-title">About me</h2>
+        <blockquote class="site-quote"><p>I look at every data and AI initiative from both the technical and the business side.</p></blockquote>
+      </div>
+      <div class="site-part__body site-prose">
+        <p>I started in the Deutsche Telekom Group as a dual student and later worked as a Deal Manager, so I look at every data and AI initiative from both the technical and the business side.</p>
+        <p>As Senior Consultant at Detecon, I guide mid-market and enterprise-scale organisations in implementing AI directly into their products, services and processes, from the first use-case workshop and prototype to rollout.</p>
+      </div>
+    </section>
 
     <!-- The key figures. The two counts are the lengths of the data files: js/site.js sets them, and the
          numbers written here are only what a reader without scripts sees (keep them equal to the lists). -->
@@ -139,7 +138,6 @@
     <section class="site-part" id="fields" aria-labelledby="work-title">
       <div class="site-part__head">
         <h2 id="work-title">What I work on</h2>
-        <p>As Senior Consultant at Detecon, I guide mid-market and enterprise-scale organisations in implementing AI directly into their products, services and processes, from the first use-case workshop and prototype to rollout.</p>
       </div>
       <div class="site-part__body">
         <ul class="site-fields">
@@ -156,7 +154,6 @@
     <section class="site-part" id="career" aria-labelledby="career-title">
       <div class="site-part__head">
         <h2 id="career-title">Career</h2>
-        <p>I started in the Deutsche Telekom Group as a dual student and later worked as a Deal Manager, so I look at every data and AI initiative from both the technical and the business side.</p>
       </div>
       <div class="site-part__body">
         <ol class="vc-timeline">
@@ -191,6 +188,19 @@
             <li><span class="site-fact__title" data-vc-verbatim>Top Graduate, M.Sc. Big Data &amp; Business Analytics</span><span class="site-fact__sub"><span data-vc-verbatim>FOM University of Applied Sciences</span> · Dec 2023 · Earned while working full-time at Deutsche Telekom and Detecon</span></li>
           </ul>
         </section>
+      </div>
+    </section>
+
+    <!-- The latest articles, events and features: the three newest entries of data/articles.js, built by
+         js/site.js. Without scripts the link to the page stands alone. -->
+    <section class="site-part" id="writing" aria-labelledby="writing-title">
+      <div class="site-part__head">
+        <h2 id="writing-title">Articles, events &amp; features</h2>
+        <p>What I have written and said, newest first.</p>
+      </div>
+      <div class="site-part__body">
+        <ul class="site-latest" id="latest-articles" hidden></ul>
+        <p class="site-latest__all"><a href="articles.html">All <span data-count="articles">4</span> articles, events &amp; features<span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></a></p>
       </div>
     </section>
 

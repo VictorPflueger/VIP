@@ -118,8 +118,12 @@ const gates = {
       log.console.forEach((m) => fail(`${at}: console ${m}`));
       log.errors.forEach((m) => fail(`${at}: page error ${m}`));
       log.requests.filter((u) => !/^(file|data):/.test(u)).forEach((u) => fail(`${at}: request to ${u}`));
-      const cards = await page.evaluate(() => document.querySelectorAll('.vc-card, #work-rows tr').length);
-      if (p !== 'articles.html' && cards < 13) fail(`${at}: the list did not render (${cards})`);
+      const cards = await page.evaluate(() => document.querySelectorAll('.vc-card').length);
+      if (p === 'prototypes.html' && cards < 13) fail(`${at}: the list did not render (${cards})`);
+      if (p === 'index.html') {
+        const r = await page.evaluate(() => ({ count: document.querySelector('[data-count="prototypes"]').textContent, latest: document.querySelectorAll('#latest-articles > li').length }));
+        if (r.count !== '13' || r.latest !== 3) fail(`${at}: the key figures or the latest articles did not render (${r.count}, ${r.latest})`);
+      }
     }, { widths: [[320, 720], [375, 812], [768, 1024], [1280, 720], [1920, 1080]], themes: ['light', 'dark'] });
   },
 
@@ -186,7 +190,7 @@ const gates = {
       const repo = new URL(d.url).pathname.split('/')[1];
       const dir = existsSync(join(PROTOS, `${repo}-gh-pages`)) ? join(PROTOS, `${repo}-gh-pages`) : join(PROTOS, repo);
       const fav = readFileSync(join(dir, 'favicon.svg'), 'utf8');
-      const icon = (fav.match(/Vici's ([a-z0-9-]+) icon/) || [])[1];
+      const icon = (fav.match(/Vici(?: 2\.0)?'s ([a-z0-9-]+) icon/) || [])[1];
       if (!icon) fail(`${d.name}: no page icon named in ${dir}/favicon.svg`);
       return { name: d.name, group: d.group || 'functional', icon: RENAMED[icon] || icon, code: d.code };
     });
@@ -217,11 +221,46 @@ const gates = {
     });
     await withPages(async ({ page, p }) => {
       if (p !== 'index.html') return;
-      const rows = await page.evaluate(() => [...document.querySelectorAll('#work-rows .site-proto-row > a')].map((a) => a.textContent));
-      if ([...rows].sort().join('|') !== data.map((d) => d.name).sort().join('|')) fail(`Exhibit 1 lists ${rows.length} prototypes, not the data file's`);
-      const cap = await page.evaluate(() => document.querySelector('.vc-exhibit figcaption').textContent);
-      if (!cap.includes(`${data.length} prototypes`)) fail(`Exhibit 1 caption: ${cap}`);
+      // The home page is about Victor: it names no prototype, and its key figure counts them all.
+      const text = await page.evaluate(() => document.querySelector('main').innerText);
+      data.forEach((d) => { if (text.includes(d.name)) fail(`the home page names the prototype ${d.name}`); });
+      const count = await page.evaluate(() => document.querySelector('[data-count="prototypes"]').textContent);
+      if (count !== String(data.length)) fail(`the home page counts ${count} prototypes, not ${data.length}`);
     });
+  },
+
+  // The home page's first view, at every width: the portrait and the claim are in it, the band fills it
+  // and no prototype is named or linked in it (negative control: main before Concept B, whose Exhibit 1 sat
+  // beside the claim, fails).
+  async 'first-view'() {
+    const data = loadData(read('data/prototypes.js'), 'PROTOTYPES');
+    const probe = async (page) => page.evaluate((names) => {
+      const inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; };
+      const texts = [...document.querySelectorAll('main *')].filter((e) => !e.children.length && inView(e)).map((e) => e.textContent).join(' ');
+      const img = document.querySelector('main img[alt="Portrait of Victor Pflüger"]');
+      const claim = document.getElementById('claim');
+      return { protos: names.filter((n) => texts.includes(n)), links: [...document.querySelectorAll('main a[href]')].filter((a) => inView(a) && /prototypes\.html/.test(a.getAttribute('href'))).length,
+        portrait: !!img && inView(img), claim: !!claim && inView(claim) };
+    }, data.map((d) => d.name));
+    await withPages(async ({ page, p, w, h, theme }) => {
+      if (p !== 'index.html') return;
+      const r = await probe(page); const at = `${w}×${h} ${theme}`;
+      if (r.protos.length) fail(`${at}: first view names ${r.protos}`);
+      if (r.links) fail(`${at}: first view links to the prototypes page`);
+      if (!r.claim) fail(`${at}: the claim is not in the first view`);
+      if (w >= 1000 && !r.portrait) fail(`${at}: the portrait is not in the first view`);
+    }, { widths: [[375, 812], [768, 1024], [1280, 720], [1920, 1080]], themes: ['light', 'dark'] });
+    // negative control: the home page on main before this change shows prototypes beside the claim
+    const dir = '/tmp/vip-base-first-view';
+    execSync(`rm -rf ${dir} && mkdir -p ${dir} && git archive 3251d4b | tar -x -C ${dir}`, { cwd: ROOT });
+    const { chromium } = playwright();
+    const browser = await chromium.launch();
+    const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+    await page.goto(`file://${join(dir, 'index.html')}`, { waitUntil: 'load' });
+    await page.waitForTimeout(250);
+    const r = await probe(page);
+    await browser.close();
+    if (!r.protos.length) fail('negative control: the base home page shows no prototype in its first view');
   },
 
   async articles() {

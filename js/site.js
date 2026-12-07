@@ -1,4 +1,4 @@
-/* Victor Pflüger's website: builds the home page's Exhibit 1 and key figures, the prototype cards and
+/* Victor Pflüger's website: builds the home page's key figures and latest articles, the prototype cards and
  * the article entries from data/prototypes.js and data/articles.js.
  *
  * A plain script rather than a module, so the pages also work when opened straight from disk. Every
@@ -335,49 +335,6 @@
     });
   }
 
-  /* Exhibit 1 on the home page: every card by topic, a card's topic being its last tag. Topics keep the
-     order in which the data file first names them; within a topic, the cards keep the file's order. */
-  function renderWork(tbody, items) {
-    tbody.textContent = "";
-    if (!items.length) {
-      tbody.appendChild(messageRow("New prototypes, demos and tech-showcases are on their way."));
-      return;
-    }
-    var topics = [];
-    var byTopic = {};
-    items.forEach(function (item) {
-      var topic = item.tags.length ? item.tags[item.tags.length - 1] : "Other";
-      if (!byTopic[topic]) { byTopic[topic] = []; topics.push(topic); }
-      byTopic[topic].push(item);
-    });
-    topics.forEach(function (topic) {
-      byTopic[topic].forEach(function (item, index) {
-        var tr = el("tr");
-        if (index === 0) {
-          tr.className = "site-topic-first";
-          var th = el("th", null, topic);
-          if (byTopic[topic].length > 1) {
-            th.scope = "rowgroup";
-            th.rowSpan = byTopic[topic].length;
-          } else {
-            th.scope = "row";
-          }
-          tr.appendChild(th);
-        }
-        var td = el("td");
-        var row = el("div", "site-proto-row");
-        row.setAttribute("data-vc-verbatim", "");   // the prototype's own name and subtitle, as on its card
-        var link = el("a", null, item.name);
-        link.href = item.url;
-        row.appendChild(link);
-        if (item.subtitle) row.appendChild(el("span", null, item.subtitle));
-        td.appendChild(row);
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-      });
-    });
-  }
-
   /* ---- articles, events and features -------------------------------------------------------- */
 
   function checkArticle(entry, index) {
@@ -504,6 +461,27 @@
     });
   }
 
+  /* The home page's latest articles: the three newest entries (hidden until built, so a page without
+     scripts shows only the link to the articles page), each its kind, publisher, date and part
+     over its title, which links to the piece. The full cards are on the articles page. */
+  function renderLatest(root, items) {
+    root.textContent = "";
+    root.hidden = !items.length;
+    items.forEach(function (item) {
+      var li = el("li");
+      li.setAttribute("data-vc-verbatim", "");   // titles and publishers as the publication words them
+      var meta = [item.upcoming ? "Upcoming " + item.label.toLowerCase() : item.label, item.publisher, formatDate(item.date)];
+      if (item.place) meta.push(item.place);
+      if (item.role) meta.push(item.role);
+      li.appendChild(el("span", "site-latest__meta", meta.join(" · ")));
+      var link = el("a", null, item.title);
+      link.href = item.url;
+      link.appendChild(hiddenText(" (on " + item.host + ")"));
+      li.appendChild(link);
+      root.appendChild(li);
+    });
+  }
+
   /* ---- shared ----------------------------------------------------------------------------- */
 
   /* Vici's empty state: its icon, what is missing and where to look instead. */
@@ -524,16 +502,6 @@
     return note;
   }
 
-  // A one-cell row across the table, for when Exhibit 1 has no prototypes to show.
-  function messageRow(text) {
-    var row = document.createElement("tr");
-    var cell = document.createElement("td");
-    cell.colSpan = 2;
-    cell.textContent = text;
-    row.appendChild(cell);
-    return row;
-  }
-
   function setText(selector, text) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) { node.textContent = text; });
   }
@@ -546,17 +514,9 @@
       var prototypes = rawPrototypes.map(checkPrototype).filter(Boolean);
       var prototypeRoot = document.getElementById("prototype-list");
       if (prototypeRoot) renderPrototypes(prototypeRoot, prototypes);
-      var workRows = document.getElementById("work-rows");
-      if (workRows) renderWork(workRows, prototypes);
       setText('[data-count="prototypes"]', String(prototypes.length));
       setText('[data-noun="prototypes"]', prototypes.length === 1
         ? "prototype, demo or tech-showcase" : "prototypes, demos and tech-showcases");
-    } else {
-      var rows = document.getElementById("work-rows");
-      if (rows) {
-        rows.textContent = "";
-        rows.appendChild(messageRow("The list of prototypes could not be loaded."));
-      }
     }
 
     if (rawArticles) {
@@ -568,6 +528,8 @@
         .map(function (pair) { return pair.item; });
       var articleRoot = document.getElementById("article-list");
       if (articleRoot) renderArticles(articleRoot, articles);
+      var latestRoot = document.getElementById("latest-articles");
+      if (latestRoot) renderLatest(latestRoot, articles.slice(0, 3));
       setText('[data-count="articles"]', String(articles.length));
 
       var upcoming = articles.filter(function (item) { return item.upcoming; });

@@ -12,7 +12,7 @@ works when `index.html` is opened straight from disk. Live at
 
 | Page | File | Content |
 |---|---|---|
-| Home | `index.html` | The merlot cover with portrait, claim and two actions beside Exhibit 1 (every prototype by topic), key figures, what I work on, career, education and recognition, CV and project overview to download, contact |
+| Home | `index.html` | About me: the merlot cover with claim, two actions and the portrait filling the first view, about me, key figures, what I work on, career, education and recognition, the three latest articles, CV and project overview to download, contact. No prototype is named on it; the key figure links to their page |
 | Prototypes, demos & tech-showcases | `prototypes.html` | One card per prototype, demo or tech-showcase, from `data/prototypes.js`, in two parts: functional, then methodological |
 | Articles, events & features | `articles.html` | One entry per article, event or feature, from `data/articles.js`, grouped by year |
 
@@ -39,18 +39,17 @@ The two lists live in data files. Adding something means editing one file; the H
     name: "Rebate Hunter",                                   // card title (required)
     kind: "prototype",                                       // prototype, demo or showcase (default: prototype)
     group: "functional",                                     // functional or methodological (default: functional)
-    subtitle: "Procurement Rebate Hunter",                   // one line under the title, also in Exhibit 1
+    subtitle: "Procurement Rebate Hunter",                   // one line under the title
     description: "An AI agent that finds supplier rebates …", // one or two sentences (required)
     url: "https://victorpflueger.github.io/PROC-Rebate-Hunter/", // a click on the card opens this (required)
     code: "https://github.com/VictorPflueger/PROC-Rebate-Hunter", // "Source code" link
     icon: "search",                                         // the prototype's page icon, a Vici icon name
-    tags: ["Agentic AI", "Procurement"],                    // the last tag is the topic in Exhibit 1
+    tags: ["Agentic AI", "Procurement"],                    // shown on the card after its kind
     note: "Free simulation, no API key needed.",            // optional: a short practical note
   },
 ```
 
-4. Save and reload the page. The card appears, the home page's Exhibit 1 lists it under its topic, and
-   the counters on the home page go up.
+4. Save and reload the page. The card appears, and the counter on the home page goes up.
 
 The `kind` is the card's first tag (*Prototype*, *Demo* or *Tech-showcase*, Vici's neutral tag, as a
 category takes no colour) and sets the hint at the bottom of the card (*Open the prototype*, *Open the
@@ -65,9 +64,6 @@ The `group` decides which part of the page the card sits in:
 *Methodological prototypes & tools* (`methodological`). Each part has its own heading, and a part
 without cards is left out. A link to `prototypes.html#methodological` leads straight to the
 methodological part.
-
-The last of the `tags` is the card's topic. Exhibit 1 on the home page groups the cards by it, in the
-order the file first names each topic.
 
 The card's words are the prototype's own, as its page and README write them, so they keep its short
 forms and product names (SWOT, PESTEL, API); the page marks them for Vici's short-form check with
@@ -141,9 +137,9 @@ screen readers what the link does, because the download icon is hidden from them
 
 ## Replace the portrait
 
-The portrait is Vici's: `vici/assets/brand/portrait.jpg`, 640 × 640 px. The home page shows it whole
-in a square avatar on the merlot cover, beside the line that says who I am, so any square photo of
-head and shoulders works. The byline at the foot of every page uses the small copy,
+The portrait is Vici's: `vici/assets/brand/portrait.jpg`, 640 × 640 px. The home page shows it on the
+right of the merlot cover, filling the first view's height and cropped to the window (on a phone, a wide
+picture above the claim), so a square photo of head and shoulders with some room around it works best. The byline at the foot of every page uses the small copy,
 `vici/assets/brand/portrait-96.jpg`, which Vici makes with `scripts/brand/portrait.py`. To change the
 portrait, replace it in Vici and copy Vici again as described under [Update Vici](#update-vici).
 
@@ -167,7 +163,7 @@ Every later push to `main` updates the site. The empty `.nojekyll` file tells Gi
 files as they are.
 
 **Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
-with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261207` for `css/site.css`,
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261207b` for `css/site.css`,
 `js/site.js` and the two data files. When you change one of those files, change its `?v=` on all three
 pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
 
@@ -229,9 +225,11 @@ The look is Vici's, and the site follows its guidelines:
   refuses a `<style>` element. Colours, faces, sizes and spaces come from Vici's tokens (`var(--vc-…)`);
   it declares no colour, font or Vici custom property of its own. Its classes start with `site-`; every
   other class on the pages is Vici's.
-- The home page is a deck's title slide: the claim on the merlot field with its point under the rose
-  highlighter, Exhibit 1 beside it with its number, caption and source line, then the parts, each with
-  its heading on the cover's column and its body on the exhibit's, and the close on the merlot field.
+- The home page is about me and opens like a deck's title slide: the merlot field fills the first view,
+  with who I am, the claim with its point under the rose highlighter and two actions on the left, the
+  portrait on the right and three facts along the foot. No prototype is named on the home page; the key
+  figure links to their page. Then the parts, each with its heading on the left and its body on the
+  right, and the close on the merlot field.
   The two list pages open with the same merlot field.
 - Colour carries meaning, as in Vici: merlot ink and the band, the rose highlighter on the claim's
   point, and Vici's info tone for a status (Upcoming). Categories, such as a prototype's kind and topics
@@ -284,7 +282,7 @@ prototypes.html          Prototypes, demos & tech-showcases
 articles.html            Articles, events & features
 data/prototypes.js       ← add prototypes, demos and tech-showcases here
 data/articles.js         ← add articles, events and features here
-js/site.js               turns the data files into Exhibit 1, the key figures, cards and entries; focus for the phone menu
+js/site.js               turns the data files into the key figures, latest articles, cards and entries; focus for the phone menu
 css/site.css             layout of the pages, on top of Vici
 documents/               ← the PDFs of the CV and project overview, offered on the home page
 vici/                    Vici 2.0.0, copied unchanged (stylesheet, scripts, fonts, logo, marks, portrait)
