@@ -106,5 +106,5 @@ How to rerun: from this folder, with a ViciDesign clone at bc5a0e6 in ../ViciDes
   EXPECT: GATE articles OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=4933bf9dfc7e0b1c62b843942e93898505449ea3b831062c7fa3eef706cd1099; exit=0; EXPECT=matched; output-sha256=26cad7b954cdaf96a55c46ac7ee9d9e5559b69a6d324858d2993d24abd5fe4e2; output-bytes=36; shell=/bin/sh; cwd=/home/user/vip; path=f47a47f43f49/16 entries
 
-- [ ] G21: a draft pull request is open with the before and after screenshots of every changed page at 1920 x 1080, 1280 x 720 and 375 px in both themes, and it is not merged; merging waits for Victor
-  EVIDENCE: pending
+- [x] G21: a draft pull request is open with the before and after screenshots of every changed page at 1920 x 1080, 1280 x 720 and 375 px in both themes, and it is not merged; merging waits for Victor
+  EVIDENCE: manual, 8 Dec 2026: draft PR #21 opened, assigned to Victor, not merged; 66 screenshots (index, prototypes and articles before and after; the overview, three topics and a planned topic after) at 1920 x 1080, 1280 x 720 and 375 px in light and dark on the private review page https://claude.ai/artifact/5VKa9p8odMq8QAAdUVxStR, linked from the PR.
