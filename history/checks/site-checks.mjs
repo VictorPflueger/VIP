@@ -92,7 +92,7 @@ const gates = {
   'no-1x'() {
     const PATTERNS = [
       /\bvc-(tile|cell|hex|hex-img|hex-ring|honeycomb|capsule|tint|progress-hex|bg-honeycomb)\b/, /globe-hex/, /\bhoneycomb\b/i, /\bhexagon/i,
-      /\bBricolage\b/, /\bInter\b/, /\bJetBrains\b/, /Vici Mask/, /\b(lilac|teal|fjord|apricot|honey|sage|coral)\b/, /\bpastel/i,
+      /\bBricolage\b/, /\bInter\b(?![- ][Tt]oken)/, /\bJetBrains\b/, /Vici Mask/, /\b(lilac|teal|fjord|apricot|honey|sage|coral)\b/, /\bpastel/i,
     ];
     const scan = (files, readFile) => {
       const hits = [];

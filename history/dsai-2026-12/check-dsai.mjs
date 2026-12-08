@@ -13,7 +13,7 @@ const ROOT = process.cwd();
 const HERE = join(ROOT, 'history/dsai-2026-12');
 const VICI = resolve(process.env.VICI_DIR || '../ViciDesign');
 const ALL_PAGES = ['index.html', 'prototypes.html', 'articles.html', 'data-science-ai.html', 'topic.html'];
-const KINDS = ['bars', 'matrix', 'timeline'];
+const KINDS = ['bars', 'matrix', 'timeline', 'flow', 'tokens', 'scatter', 'table'];
 const problems = [];
 const fail = (msg) => problems.push(msg);
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -170,7 +170,7 @@ const gates = {
     if (kinds.size < 3) fail(`the written topics use ${kinds.size} exhibit kinds`);
   },
 
-  numbers() {
+  async numbers() {
     const b = loadBodies();
     const t = b.temperature?.exhibit;
     if (!t) { fail('no temperature topic'); } else {
@@ -206,13 +206,90 @@ const gates = {
       if (!x.spans.some((sp) => sp.label.includes(`${x.tokens - 1} gaps of ${x.gap * 1000} ms: ${gaps} s`))) fail('the gaps span does not add up');
       if (total > x.end) fail('the answer runs past the end of the axis');
     }
+    // top-p: keep the likeliest words until their chances reach p, then scale the kept ones to 100 %
+    const tp = b['top-p']?.exhibit;
+    if (!tp) fail('no top-p topic'); else {
+      const e = Object.entries(tp.scores).map(([k, z]) => [k, Math.exp(z)]);
+      const sum = e.reduce((a, c) => a + c[1], 0);
+      const pr = e.map(([k, v]) => [k, v / sum]).sort((a, c) => c[1] - a[1]);
+      for (const v of tp.views) {
+        const p = Number(v.label); let cum = 0; const kept = [];
+        for (const [k, q] of pr) { kept.push([k, q]); cum += q; if (cum >= p - 1e-12) break; }
+        const ks = kept.reduce((a, c) => a + c[1], 0);
+        for (const [word, shown] of v.rows) {
+          const k = kept.find((x) => x[0] === word);
+          const want = k ? Math.round((1000 * k[1]) / ks) / 10 : 0;
+          if (Math.abs(want - shown) > 0.05) fail(`top-p ${p}: ${word} shows ${shown} %, the cut gives ${want} %`);
+        }
+        if (p === 0.9) { const held = Math.round(1000 * kept.reduce((a, c) => a + c[1], 0)) / 10; if (!tp.note.includes(`${held} %`) || !b['top-p'].deeper.join(' ').includes(`${held} %`)) fail(`top-p: the note or Go deeper does not give the ${held} % the kept words hold`); }
+      }
+      const t1 = b.temperature?.exhibit.views.find((v) => v.label === '1.0');
+      if (JSON.stringify(t1?.rows) !== JSON.stringify(tp.views.find((v) => v.label === '1.0').rows)) fail('top-p at 1.0 does not show the temperature topic\'s shares at 1.0');
+    }
+    // LoRA: full fine-tuning trains n × n numbers, LoRA at rank r trains 2 × n × r
+    const lo = b.lora?.exhibit;
+    if (!lo) fail('no lora topic'); else {
+      const n = lo.matrix;
+      for (const [name, shown] of lo.rows) {
+        const r = (name.match(/rank (\d+)/) || [])[1];
+        const want = r ? 2 * n * Number(r) : n * n;
+        if (want !== shown) fail(`lora: ${name} shows ${shown}, want ${want}`);
+        if (want > lo.max) fail(`lora: ${name} runs past the axis`);
+      }
+      const share = (2 * n * 8) / (n * n);
+      if (!lo.note.includes(`${(share * 100).toFixed(2)} %`) || !lo.note.includes(`1 in ${1 / share}`) || !lo.note.includes((2 * n * 8).toLocaleString('en-GB')) || !lo.note.includes((n * n).toLocaleString('en-GB'))) fail('lora: the note does not match rank 8');
+    }
+    // quantisation: weights × bits ÷ 8, in GB of a billion bytes
+    const qu = b.quantisation?.exhibit;
+    if (!qu) fail('no quantisation topic'); else {
+      for (const [name, shown] of qu.rows) {
+        const bits = Number(name.match(/(\d+) bits/)[1]);
+        const want = (qu.weights * bits) / 8 / 1e9;
+        if (want !== shown) fail(`quantisation: ${name} shows ${shown} GB, want ${want}`);
+        if (want > qu.max) fail(`quantisation: ${name} runs past the axis`);
+      }
+    }
+    // tokens: the tokeniser cuts the texts again; the counts in the labels are counted again
+    let tok;
+    try { tok = await import(join(resolve(process.env.TOKENIZER_MODULE || '../work/tok/node_modules/gpt-tokenizer'), 'esm/encoding/o200k_base.js')); } catch (e) { fail(`the o200k_base tokeniser cannot be loaded (TOKENIZER_MODULE): ${e.message}`); }
+    if (tok) {
+      const tz = b.tokenisation?.exhibit;
+      if (!tz) fail('no tokenisation topic'); else tz.rows.forEach((row, i) => {
+        const ids = tok.encode(tz.texts[i]);
+        const got = ids.map((id) => [tok.decode([id]), id]);
+        if (JSON.stringify(got) !== JSON.stringify(row.pieces)) fail(`tokenisation row ${i + 1} differs from the tokeniser: ${JSON.stringify(got)}`);
+        const words = tz.texts[i].split(/\s+/).length;
+        if (!row.label.includes(`${words} words, ${ids.length} tokens`)) fail(`tokenisation row ${i + 1}: the label should say ${words} words, ${ids.length} tokens`);
+      });
+      const ch = b.chunking?.exhibit;
+      if (!ch) fail('no chunking topic'); else ch.rows.forEach((row, i) => {
+        let sum = 0;
+        for (const [text, n] of row.pieces) { const want = tok.encode(text).length; sum += want; if (want !== n) fail(`chunking: "${text}" has ${want} tokens, shows ${n}`); }
+        if (!row.label.includes(`${sum} tokens`)) fail(`chunking chunk ${i + 1}: the label should say ${sum} tokens`);
+        if (i && row.pieces[0][0] !== ch.rows[i - 1].pieces.at(-1)[0]) fail(`chunking: chunk ${i + 1} does not start with the last sentence of chunk ${i}`);
+      });
+    }
+  },
+
+  build() {
+    const list = loadTree();
+    const bodies = loadBodies();
+    const kinds = new Set(Object.values(bodies).map((b) => b.exhibit.kind));
+    const n = Object.keys(bodies).length;
+    if (n < 13) fail(`only ${n} topics are written; the plan is 13`);
+    for (const k of KINDS) if (!kinds.has(k)) fail(`no written topic uses the exhibit kind ${k}`);
+    const want = ['tokenisation', 'embeddings', 'top-p', 'hallucination', 'rag', 'chunking', 'prompt-engineering', 'lora', 'quantisation', 'agentic-ai'];
+    for (const id of want) if (!bodies[id]) fail(`${id} is not written`);
+    const explained = list.filter((x) => x.explained).length;
+    if (explained !== n) fail(`${explained} nodes are marked explained, ${n} files exist`);
+    console.log(`${n} topics written, exhibit kinds: ${[...kinds].sort().join(', ')}`);
   },
 
   async render() {
     const tree = loadTree();
     const nonAreas = tree.filter((n) => n.parent).length;
     const sizes = [[320, 640], [375, 812], [768, 1024], [1280, 720], [1920, 1080]];
-    await withUrls([...topicUrls(), 'topic.html?t=no-such-topic', 'topic.html?t=rag'], async ({ page, u, at, log }) => {
+    await withUrls([...topicUrls(), 'topic.html?t=no-such-topic', 'topic.html?t=kv-cache'], async ({ page, u, at, log }) => {
       const sx = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (sx > 0) fail(`${at}: scrolls sideways by ${sx} px`);
       log.console.forEach((c) => fail(`${at}: console ${c}`));
@@ -224,9 +301,13 @@ const gates = {
         if (areas + n - areas !== tree.length) fail(`${at}: the overview shows ${n} nodes of ${tree.length}`);
         const said = await page.textContent('.site-dsai__legend');
         if (!said.includes(`${nonAreas} topics`)) fail(`${at}: the legend does not count ${nonAreas} topics: ${said}`);
+        const starts = await page.$$eval('#start a.site-topic-link', (e) => e.map((x) => x.getAttribute('href')));
+        const want = tree.filter((x) => x.explained).map((x) => `topic.html?t=${x.id}`);
+        if (JSON.stringify(starts) !== JSON.stringify(want)) fail(`${at}: Start here lists ${starts.length} links, not the ${want.length} explained topics in the tree's order`);
+        if (!(await page.$('#area-nav a[href="#start"]'))) fail(`${at}: the side navigation does not lead to Start here`);
       } else if (u.endsWith('no-such-topic')) {
         if (!/Topic not found/.test(await page.textContent('h1'))) fail(`${at}: an unknown topic shows no not-found state`);
-      } else if (u.endsWith('=rag')) {
+      } else if (u.endsWith('=kv-cache')) {
         if (!/not explained yet/.test(await page.textContent('#topic'))) fail(`${at}: a planned topic does not say so`);
       } else {
         const ex = await page.$$eval('#topic figure.vc-exhibit', (e) => e.length);
@@ -313,6 +394,10 @@ const gates = {
         const shown = await page.$$eval('#topic-tree [data-topic]:not([hidden])', (e) => e.map((x) => x.getAttribute('data-topic')));
         if (!shown.includes('rag') || !shown.includes('chunking') || shown.includes('temperature')) fail(`${at}: searching "rag" shows the wrong topics`);
         if (!/match/.test(await page.textContent('#topic-count'))) fail(`${at}: the search does not say how many match`);
+        if (await page.isVisible('#start')) fail(`${at}: Start here stays on show during a search`);
+        await page.fill('#topic-search', '');
+        await page.waitForTimeout(100);
+        if (!(await page.isVisible('#start'))) fail(`${at}: Start here does not come back when the search is cleared`);
       }
     }, { sizes: [[1280, 720], [375, 812]], themes: ['light', 'dark'] });
   },

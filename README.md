@@ -204,19 +204,27 @@ Then set `explained: true` on the topic's line in `data/topics.js`. `data/topics
 
 An exhibit is Vici's: “Exhibit 1”, a caption that says what it shows and in which unit, the figure, and a
 source line that starts with “Source:”. The figure is drawn from the data, in Vici's colours, grey with one
-point, so every topic's picture looks like the others. Three kinds are drawn today; each answers one kind of
+point, so every topic's picture looks like the others. Seven kinds are drawn; each answers one kind of
 question:
 
 | `kind:` | Question it answers | Its fields |
 |---|---|---|
-| `bars` | How do a few values compare? | `rows:` as `[["coffee", 59.6], …]`, or `views:` of `{ label:, rows:, selected: }` with a `control:` name, which become a segmented control that switches between them; `unit:`, `max:` (the value of a full bar), `axis:` labels, and `point:`, the row in colour |
+| `bars` | How do a few values compare? | `rows:` as `[["coffee", 59.6], …]`, or `views:` of `{ label:, rows:, selected: }` with a `control:` name, which become a segmented control that switches between them; `unit:`, `digits:` after the decimal point (1 unless given), `max:` (the value of a full bar), `axis:` labels, and `point:`, the row in colour |
 | `matrix` | How strongly does each item relate to each other one? | `labels:`, `values:` as one list per row (a shorter row leaves its last cells empty), `rowsLabel:`, `colsLabel:`, and `point:` as `[row, column]`; the cells are shaded on Vici's sequential ramp and keep their numbers |
 | `timeline` | When does each thing happen, and how long does it take? | `end:` and `unit:` of the axis, `axis:` values, `spans:` of `{ from:, to:, label: }`, and evenly spaced events: `tokens:` of them from `first:`, every `gap:`; the first is the point |
 
-Kinds to add as topics need them, each drawn the same way: `flow` (boxes and arrows, for a pipeline such as
-retrieval or the agent loop), `tokens` (a text cut into its pieces, for tokenisation and chunking), `scatter`
-(points on a plane, for embeddings and similarity) and `table` (options side by side, such as open and
-closed models). A new kind is a function in `EXHIBITS` in `js/topics.js` and a line in this table.
+| `flow` | What happens in which order? | `steps:` as `[["Search your documents", "a hint under it"], …]`, `point:` as the number of the step under the highlighter (counted from 0), and `loop:`, a sentence on which steps repeat; drawn as Vici's vertical stepper |
+| `tokens` | How is a text cut into pieces? | `rows:` of `{ label:, unit:, pieces: }`, each piece `["text", what it stands for]` (a token's number, a sentence's length); `point:` as `[row, piece]`. A space that starts a token shows as a middle dot; pieces whose `unit:` is not `token` show in the text font |
+| `scatter` | What sits close to what? | `points:` as `[["kitten", 2.6, 8.4], …]` on a square from 0 to `max:`, `groups:` as `[["animals", x, y], …]`, names written on the plot, and `point:`, the one dot in colour |
+| `table` | How do a few options or kinds differ, in words? | `columns:`, `rows:` as one list of cells per row, the first cell its name, and `point:`, the row in bold |
+
+Write a proper name that looks like a short form, such as {{OpenAI}} or {{QLoRA}}, between double braces in
+any prose field: it keeps its spelling and Vici's short-form check reads it as a name. Every other short form is
+written out where it first appears, such as “JavaScript Object Notation (JSON)”. A new kind is a function in
+`EXHIBITS` in `js/topics.js` and a line in this table.
+
+An exhibit may also hold the inputs its figures were worked out from, such as `scores:`, `texts:`, `tokeniser:`,
+`matrix:` or `weights:`. The page ignores them; `check-dsai.mjs numbers` works the figures out again from them.
 
 The script checks each topic file as it loads it. A file without one of the required parts, or with an
 exhibit of a kind it doesn't know, logs what is missing in the console and the topic shows as planned.
@@ -278,7 +286,7 @@ Every later push to `main` updates the site. The empty `.nojekyll` file tells Gi
 files as they are.
 
 **Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
-with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261208` for `css/site.css`,
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261208b` for `css/site.css`,
 `js/site.js`, `js/topics.js` and the data files. When you change one of those files, change its `?v=` on all five
 pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
 

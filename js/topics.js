@@ -15,7 +15,7 @@
   var LEVELS = { basics: "Basics", intermediate: "Intermediate", advanced: "Advanced" };
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   /* The version of the topic files, so a browser fetches an explanation again after it changes. */
-  var VERSION = "20261208";
+  var VERSION = "20261208b";
 
   /* ---- small helpers ------------------------------------------------------------------------ */
 
@@ -50,9 +50,29 @@
     String(text).split(/(\[\[[\s\S]*?\]\])/).forEach(function (part) {
       if (!part) return;
       var m = /^\[\[([\s\S]*)\]\]$/.exec(part);
-      frag.appendChild(m ? el("mark", null, m[1]) : document.createTextNode(part));
+      frag.appendChild(m ? el("mark", null, m[1]) : named(part));
     });
     return frag;
+  }
+  /* Text with {{…}} around a proper name written as its owner writes it (OpenAI, QLoRA): the name keeps
+     data-vc-verbatim, so Vici's short-form check reads it as a name, not as a short form to write out. */
+  function named(text) {
+    var frag = document.createDocumentFragment();
+    String(text).split(/(\{\{[\s\S]*?\}\})/).forEach(function (part) {
+      if (!part) return;
+      var m = /^\{\{([\s\S]*)\}\}$/.exec(part);
+      if (!m) { frag.appendChild(document.createTextNode(part)); return; }
+      var span = el("span", null, m[1]);
+      span.setAttribute("data-vc-verbatim", "");
+      frag.appendChild(span);
+    });
+    return frag;
+  }
+  /* An element holding prose that may carry {{names}}. */
+  function prose(tag, className, text) {
+    var node = el(tag, className);
+    node.appendChild(named(text));
+    return node;
   }
 
   /* ---- the tree --------------------------------------------------------------------------------- */
@@ -156,6 +176,33 @@
     legend.appendChild(document.createTextNode(" open an explanation; the others are planned."));
     root.appendChild(legend);
 
+    // the written explanations first, in the tree's order, so a first visit starts with something to read
+    var written = tree.all.filter(function (n) { return n.explained; });
+    if (written.length) {
+      var start = el("section", "site-dsai__start");
+      start.id = "start";
+      if (areaNav) {
+        var sli = el("li");
+        var sa = el("a", null, "Start here");
+        sa.href = "#start";
+        sli.appendChild(sa);
+        areaNav.appendChild(sli);
+      }
+      var sh = el("h2", null, "Start here");
+      sh.id = "start-title";
+      start.setAttribute("aria-labelledby", sh.id);
+      start.appendChild(sh);
+      var sl = el("ul", "site-topic-list site-dsai__start-list");
+      written.forEach(function (n) {
+        var li = el("li");
+        li.appendChild(topicName(n));
+        li.appendChild(el("span", "site-dsai__start-area", areaOf(n).title));
+        sl.appendChild(li);
+      });
+      start.appendChild(sl);
+      root.appendChild(start);
+    }
+
     tree.areas.forEach(function (area) {
       if (areaNav) {
         var li = el("li");
@@ -230,6 +277,8 @@
 
     input.addEventListener("input", function () {
       var words = fold(input.value).split(" ").filter(Boolean);
+      var startBox = root.querySelector(".site-dsai__start");
+      if (startBox) startBox.hidden = words.length > 0;
       if (!words.length) {
         Array.prototype.forEach.call(elements, function (e) { e.hidden = false; });
         empty.hidden = true;
@@ -363,6 +412,8 @@
     if (!Array.isArray(b.watchOut) || !b.watchOut.length) return "needs at least one point under watchOut";
     if (!b.exhibit || !EXHIBITS[b.exhibit.kind]) return "needs an exhibit of one of these kinds: " + Object.keys(EXHIBITS).join(", ");
     if (!isText(b.exhibit.caption) || !/^Source: /.test(b.exhibit.source || "")) return 'needs an exhibit caption and a source that starts with "Source: "';
+    var needs = { bars: b.exhibit.views || b.exhibit.rows, matrix: b.exhibit.values, timeline: b.exhibit.end, flow: b.exhibit.steps, tokens: b.exhibit.rows, scatter: b.exhibit.points, table: b.exhibit.rows && b.exhibit.columns };
+    if (!needs[b.exhibit.kind]) return "needs the data of a " + b.exhibit.kind + " exhibit (README.md, Exhibits)";
     if (!Array.isArray(b.sources) || !b.sources.length) return "needs at least one source";
     return "";
   }
@@ -405,27 +456,27 @@
     article.appendChild(meta);
 
     var s = part("Picture it", "picture");
-    s.appendChild(el("p", "site-topic__prose", b.picture));
+    s.appendChild(prose("p", "site-topic__prose", b.picture));
     article.appendChild(s);
 
     s = part("How it works", "steps");
     var ol = el("ol", "site-topic__steps");
-    b.steps.forEach(function (step) { ol.appendChild(el("li", null, step)); });
+    b.steps.forEach(function (step) { ol.appendChild(prose("li", null, step)); });
     s.appendChild(ol);
     article.appendChild(s);
 
     s = part("See it", "exhibit");
-    if (isText(b.exhibit.note)) s.appendChild(el("p", "site-topic__prose", b.exhibit.note));
+    if (isText(b.exhibit.note)) s.appendChild(prose("p", "site-topic__prose", b.exhibit.note));
     s.appendChild(exhibit(b.exhibit));
     article.appendChild(s);
 
     s = part("Why it matters", "matters");
-    s.appendChild(el("p", "site-topic__prose", b.matters));
+    s.appendChild(prose("p", "site-topic__prose", b.matters));
     article.appendChild(s);
 
     s = part("Watch out", "watch");
     var ul = el("ul", "site-topic__prose");
-    b.watchOut.forEach(function (w) { ul.appendChild(el("li", null, w)); });
+    b.watchOut.forEach(function (w) { ul.appendChild(prose("li", null, w)); });
     s.appendChild(ul);
     article.appendChild(s);
 
@@ -435,7 +486,7 @@
       var det = el("details");
       det.appendChild(el("summary", null, "The details, for readers who want them"));
       var inner = el("div", "vc-accordion__content");
-      b.deeper.forEach(function (d) { inner.appendChild(el("p", null, d)); });
+      b.deeper.forEach(function (d) { inner.appendChild(prose("p", null, d)); });
       det.appendChild(inner);
       acc.appendChild(det);
       s.appendChild(acc);
@@ -456,7 +507,7 @@
       b.terms.forEach(function (pair) {
         var tr = el("tr");
         tr.appendChild(el("th", null, pair[0])).setAttribute("scope", "row");
-        tr.appendChild(el("td", null, pair[1]));
+        tr.appendChild(prose("td", null, pair[1]));
         tbody.appendChild(tr);
       });
       table.appendChild(tbody);
@@ -465,7 +516,9 @@
       article.appendChild(s);
     }
 
+    // explained topics first, so the first links lead on to more to read; planned ones keep their order after them
     var related = (b.related || []).map(function (id) { return tree.byId[id]; }).filter(Boolean);
+    related = related.filter(function (n) { return n.explained; }).concat(related.filter(function (n) { return !n.explained; }));
     if (related.length) {
       s = part("Read next", "next");
       var rl = el("ul", "site-topic-list");
@@ -553,8 +606,9 @@
           var row = rows[j];
           if (!row) return;
           row.bar.style.setProperty("--value", String(Math.min(100, (r[1] / max) * 100)));
-          row.value.textContent = withUnit(r[1], x.unit, 1);
-          said.push(r[0] + " " + withUnit(r[1], x.unit, 1));
+          var digits = x.digits === undefined ? 1 : x.digits;
+          row.value.textContent = withUnit(r[1], x.unit, digits);
+          said.push(r[0] + " " + withUnit(r[1], x.unit, digits));
         });
         bars.setAttribute("aria-label", (view.label ? x.control + " " + view.label + ": " : "") + said.join(", "));
       }
@@ -659,6 +713,127 @@
       box.setAttribute("role", "img");
       box.setAttribute("aria-label", x.note || x.caption);
       return box;
+    },
+
+    /* flow: what happens in which order, as Vici's vertical stepper. The point's step takes the
+       highlighter; a loop says which steps repeat. */
+    flow: function (x) {
+      var box = el("div", "site-flow");
+      var ol = el("ol", "vc-stepper vc-stepper--vertical");
+      ol.setAttribute("aria-label", x.caption);
+      x.steps.forEach(function (st, i) {
+        var li = el("li", "vc-step" + (i === x.point ? " vc-step--current" : ""));
+        li.appendChild(el("span", "vc-step__marker", String(i + 1)));
+        var text = el("span", "vc-step__label", st[0]);
+        if (st[1]) text.appendChild(el("span", "vc-step__hint", st[1]));
+        li.appendChild(text);
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      if (isText(x.loop)) {
+        var loop = el("p", "site-flow__loop");
+        loop.appendChild(icon("refresh"));
+        loop.appendChild(document.createTextNode(x.loop));
+        box.appendChild(loop);
+      }
+      return box;
+    },
+
+    /* tokens: how a text is cut into pieces. Each row is a text, each piece a box with what it
+       stands for underneath (its number, its length); the point's piece takes the highlighter. */
+    tokens: function (x) {
+      var box = el("div", "site-tokens");
+      x.rows.forEach(function (row, r) {
+        var group = el("div", "site-tokens__row");
+        var head = el("p", "site-tokens__label", row.label);
+        group.appendChild(head);
+        // tokens are shown in the code font, so spaces and odd pieces show; longer pieces in the text font
+        var ul = el("ul", "site-tokens__pieces" + ((row.unit || "token") === "token" ? "" : " site-tokens__pieces--text"));
+        ul.setAttribute("aria-label", row.label + ": " + plural(row.pieces.length, row.unit || "piece", (row.unit || "piece") + "s"));
+        row.pieces.forEach(function (pc, i) {
+          var isPoint = x.point && x.point[0] === r && x.point[1] === i;
+          var li = el("li", "site-token" + (isPoint ? " is-point" : ""));
+          // a space at the start of a token is part of it; it shows as a middle dot, as tokenisers' docs do
+          var tx = el("span", "site-token__text");
+          if (/^ /.test(pc[0])) { var dot = el("span", null, "·"); dot.setAttribute("aria-hidden", "true"); tx.appendChild(dot); }
+          tx.appendChild(document.createTextNode(pc[0].replace(/^ /, "")));
+          li.appendChild(tx);
+          if (pc[1] !== undefined && pc[1] !== null) li.appendChild(el("span", "site-token__sub", typeof pc[1] === "number" ? num(pc[1]) : pc[1]));
+          ul.appendChild(li);
+        });
+        group.appendChild(ul);
+        box.appendChild(group);
+      });
+      return box;
+    },
+
+    /* scatter: where things sit next to each other, as an SVG drawn at its size inside Vici's chart
+       frame. Every point is grey and named; the point is the one dot in the point colour. Groups are
+       named on the plot in words, so nothing rests on colour. */
+    scatter: function (x) {
+      var NS = "http://www.w3.org/2000/svg";
+      // drawn at the size it is shown at, so its 13 px labels stay 13 px: 560 px wide, or the screen's width
+      // less the page's gutters on a phone, a little taller there to keep the points apart
+      var W = Math.max(280, Math.min(560, (window.innerWidth || 560) - 32)), H = W < 560 ? 400 : 380, P = 28;
+      var sx = function (v) { return P + (v / x.max) * (W - 2 * P); };
+      var sy = function (v) { return H - P - (v / x.max) * (H - 2 * P); };
+      function svgEl(tag, attrs, text) {
+        var n = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+        if (text) n.textContent = text;
+        return n;
+      }
+      var frame = el("div", "vc-chart site-scatter");
+      var plot = el("div", "vc-chart__plot");
+      var svg = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" });
+      // read aloud: the note, then each group with the points nearest to it, so the map is told in words too
+      var near = {};
+      x.points.forEach(function (pt) {
+        var best = null, bestD = Infinity;
+        (x.groups || []).forEach(function (g) { var d = Math.pow(g[1] - pt[1], 2) + Math.pow(g[2] - pt[2], 2); if (d < bestD) { bestD = d; best = g[0]; } });
+        if (best) (near[best] = near[best] || []).push(pt[0]);
+      });
+      svg.setAttribute("aria-label", [x.note || x.caption].concat(Object.keys(near).map(function (g) { return "Near " + g + ": " + near[g].join(", ") + "."; })).join(" "));
+      svg.appendChild(svgEl("rect", { class: "site-scatter__frame", x: P, y: P, width: W - 2 * P, height: H - 2 * P }));
+      (x.groups || []).forEach(function (g) {
+        svg.appendChild(svgEl("text", { class: "site-scatter__group", x: sx(g[1]), y: sy(g[2]), "text-anchor": "middle" }, g[0]));
+      });
+      x.points.forEach(function (pt) {
+        var isPoint = pt[0] === x.point;
+        svg.appendChild(svgEl("circle", { class: "site-scatter__dot" + (isPoint ? " is-point" : ""), cx: sx(pt[1]), cy: sy(pt[2]), r: isPoint ? 7 : 5 }));
+        var right = pt[1] < x.max * 0.8;
+        svg.appendChild(svgEl("text", { class: "vc-chart__axis site-scatter__name" + (isPoint ? " site-scatter__name--point" : ""), x: sx(pt[1]) + (right ? 11 : -11), y: sy(pt[2]) + 4, "text-anchor": right ? "start" : "end" }, pt[0]));
+      });
+      plot.appendChild(svg);
+      frame.appendChild(plot);
+      return frame;
+    },
+
+    /* table: when the answer is words, not numbers: Vici's table, the point's row in bold with a
+       highlighter on its first cell. */
+    table: function (x) {
+      var wrap = el("div", "vc-table-wrap site-exhibit-table");
+      var table = el("table", "vc-table");
+      var thead = el("thead");
+      var hr = el("tr");
+      x.columns.forEach(function (c) { var th = el("th", null, c); th.setAttribute("scope", "col"); hr.appendChild(th); });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      var tbody = el("tbody");
+      x.rows.forEach(function (row, i) {
+        var tr = el("tr", i === x.point ? "is-point" : null);
+        row.forEach(function (cell, j) {
+          var c = el(j === 0 ? "th" : "td");
+          if (j === 0) c.setAttribute("scope", "row");
+          if (j === 0 && i === x.point) c.appendChild(el("mark", null, cell));
+          else c.textContent = cell;
+          tr.appendChild(c);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      return wrap;
     }
   };
 
