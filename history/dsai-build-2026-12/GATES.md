@@ -71,4 +71,5 @@ How to rerun: from the site's folder, with a ViciDesign clone at bc5a0e6 in ../V
   EXPECT: DETECT OK 0 findings
   EVIDENCE: automatic-evidence=v1; definition-sha256=9e471ff165bcd7500e0c2109f1f7fce609154baee239335a3f3980d1433d042c; exit=0; EXPECT=matched; output-sha256=48408925523a77b99a351bfce23e8b2258c540f65aae26c39962357710f8c113; output-bytes=21; shell=/bin/sh; cwd=/home/user/vip; path=f47a47f43f49/16 entries
 
-- [ ] B14: (manual) the pull request shows before and after screenshots of the changed pages at 1920 x 1080, 1280 x 720 and 375 px in both themes, lists the skills used and what they found, and the "For Vici" list; Victor is asked before any merge
+- [x] B14: (manual) the pull request shows before and after screenshots of the changed pages at 1920 x 1080, 1280 x 720 and 375 px in both themes, lists the skills used and what they found, and the "For Vici" list; Victor is asked before any merge
+  EVIDENCE: manual, 8 Dec 2026: PR #21 updated (commit 0d5c396) and marked ready for review, not merged; 246 screenshots (the overview and 13 topics before and after, plus each exhibit) at 1920 x 1080, 1280 x 720 and 375 px in light and dark on the private review page https://claude.ai/artifact/5VKa9p8odMq8QAAdUVxStR, linked from the PR body with the gate result, skills used and the For Vici list. Merge waits for Victor.
