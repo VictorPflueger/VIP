@@ -1,6 +1,6 @@
 # Victor Pflüger · personal website
 
-A static website with three pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0.0,
+A static website with five pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0.0,
 Victor's own design system: white paper and merlot ink, a merlot band across the top, one rose highlighter
 on the point, Source Serif 4 for claims and headings, Source Sans 3 for everything else, square corners and
 hairline rules. The home page is Vici's landing starter filled in. Every page ends with the "Built by"
@@ -15,8 +15,10 @@ works when `index.html` is opened straight from disk. Live at
 | Home | `index.html` | About me: the merlot cover with claim, two actions and the portrait filling the first view, about me, key figures, what I work on, career, education and recognition, the three latest articles, CV and project overview to download, contact. No prototype is named on it; the key figure links to their page |
 | Prototypes, demos & tech-showcases | `prototypes.html` | One card per prototype, demo or tech-showcase, from `data/prototypes.js`, in two parts: functional, then methodological |
 | Articles, events & features | `articles.html` | One entry per article, event or feature, from `data/articles.js`, grouped by year |
+| Data science & AI | `data-science-ai.html` | Every topic of the tab in its area and field, from `data/topics.js`, with a search; the explained ones link to their page |
+| One topic | `topic.html?t=<id>` | One topic explained in the explanation system below, from `data/topics/<id>.js`; a topic still planned says so |
 
-The two lists live in data files. Adding something means editing one file; the HTML stays as it is.
+The lists live in data files. Adding something means editing one file (two for an explained topic); the HTML stays as it is.
 
 ---
 
@@ -107,6 +109,119 @@ the value that is missing or malformed, for example a `url` without `https://` o
 Write the data as the pages are written: British English, curly quotes (’ “ ”), no dashes as
 punctuation (the en dash only in ranges such as 2017–2020) and every number with its unit.
 
+## Add a Data science & AI topic
+
+The tab collects concepts from data science, machine learning and AI, each explained so that someone without
+any prior knowledge follows it. It has two kinds of page: `data-science-ai.html` lists every topic, and
+`topic.html?t=<id>` shows one, such as `topic.html?t=temperature`. A topic lives in two files:
+
+1. its place in the tree, one line in `data/topics.js`, and
+2. once it is written, its explanation in `data/topics/<id>.js`.
+
+A topic that has only the line is listed as planned: grey on the overview, and its page says it is not
+explained yet. Planned topics are how the list grows without waiting for the words.
+
+### The tree
+
+The tree has at most four levels: **area › field › group › topic**, as in
+*How AI models work › Architecture › Transformer › Self-attention*. Seven areas hold everything: How AI models
+work, Training and optimisation, AI engineering, Running AI systems, Quality, safety and security, Data, and
+Software engineering. Any topic on any level can be explained, the fields too: Architecture can have its own
+page and also hold Transformer. The script leaves out, with a warning in the console, a topic whose parent
+doesn't exist or that would sit on a fifth level.
+
+Copy one line in `data/topics.js` and paste it under the topic it belongs to, in the order the overview should
+show it:
+
+```js
+  { id: "chunking", title: "Chunking", parent: "rag-ingestion", aka: ["Chunking strategies"] },
+```
+
+| Field | What it holds |
+|---|---|
+| `id:` | lower case with hyphens, never changed once published, as links use it (required) |
+| `title:` | the name in sentence case and British English (required) |
+| `parent:` | the `id` of the topic it sits under; an area has none |
+| `abbr:` | the short form, which the page writes after the title the first time: Retrieval-augmented generation (RAG) |
+| `aka:` | other names people search for, such as `["Chunking strategies"]`; the overview's search finds them too |
+| `summary:` | one sentence; every area and field has one, a topic may |
+| `name:` | `true` when the title is a product's or a project's own name, kept as its makers write it (LangChain, uv) |
+| `explained:` | `true` once `data/topics/<id>.js` holds the explanation; the overview then links the topic |
+
+Search finds a topic by its title, its short form and every name in `aka`, so put the names people really
+type there: the American spelling, the plural, the name a vendor uses.
+
+### The explanation system
+
+Every topic is explained in the same parts, in the same order, so a reader always knows where to look and
+the hundredth topic reads like the first. The parts answer, in turn: what is it, what is it like, how does it
+work, what does it look like, why should I care, what goes wrong, and where do I read on.
+
+| Part on the page | Field | What it holds |
+|---|---|---|
+| The one sentence, in the merlot head | `oneLine:` | What the topic is, in one sentence a newcomer can repeat. The words that carry the point go in `[[…]]` and get the highlighter |
+| Level, reading time, read first | `level:`, `minutes:`, `before:` | `basics`, `intermediate` or `advanced`; minutes to read; the ids of the topics to read first |
+| Picture it | `picture:` | An everyday picture of the idea, from outside technology: a waiter, a counter, a sentence you read yourself |
+| How it works | `steps:` | Three to five steps, each one sentence or two, in the order things happen |
+| See it | `exhibit:` | One exhibit (below), with a `note:` that says what to look at |
+| Why it matters | `matters:` | What it changes in practice: which decision it informs, what it costs or saves |
+| Watch out | `watchOut:` | The mistakes and misreadings people make, one per point |
+| Go deeper | `deeper:` | Optional: the technical detail and the formula in words, folded away for readers who want it |
+| Words used here | `terms:` | Every term the explanation needs, each as `["Term", "what it means here"]` |
+| Read next | `related:` | The ids of the topics to read next |
+| Sources | `sources:`, `checked:` | Each source as `["Title (year)", "https://…"]`, and the date the text was last checked against them |
+
+Write it as the rest of the site: British English, curly quotes, no dashes as punctuation, every number with
+its unit, every short form written out the first time (“large language model (LLM)”). Say what a thing does
+before what it is called. A figure that is made up to show the idea says so in the exhibit's source line.
+
+A topic file, shortened:
+
+```js
+window.VIP_TOPIC({
+  id: "temperature",                 // the same id as in data/topics.js
+  checked: "2026-12-08",
+  level: "basics",
+  minutes: 4,
+  before: ["tokenisation"],
+  oneLine: "Temperature sets how adventurous a model is … : [[low keeps to the likeliest word]], …",
+  picture: "Think of a waiter asked for a recommendation. …",
+  steps: ["The model reads your text …", "…", "…"],
+  exhibit: { kind: "bars", caption: "…, in %", source: "Source: …", note: "Pick a temperature. …", … },
+  matters: "…",
+  watchOut: ["…", "…"],
+  deeper: ["…"],
+  terms: [["Token", "the piece of text a model reads and writes one at a time"]],
+  related: ["top-p", "hallucination"],
+  sources: [["How to generate text, Hugging Face (2020)", "https://huggingface.co/blog/how-to-generate"]]
+});
+```
+
+Then set `explained: true` on the topic's line in `data/topics.js`. `data/topics/temperature.js`,
+`self-attention.js` and `time-to-first-token.js` are complete examples, one for each kind of exhibit.
+
+### Exhibits
+
+An exhibit is Vici's: “Exhibit 1”, a caption that says what it shows and in which unit, the figure, and a
+source line that starts with “Source:”. The figure is drawn from the data, in Vici's colours, grey with one
+point, so every topic's picture looks like the others. Three kinds are drawn today; each answers one kind of
+question:
+
+| `kind:` | Question it answers | Its fields |
+|---|---|---|
+| `bars` | How do a few values compare? | `rows:` as `[["coffee", 59.6], …]`, or `views:` of `{ label:, rows:, selected: }` with a `control:` name, which become a segmented control that switches between them; `unit:`, `max:` (the value of a full bar), `axis:` labels, and `point:`, the row in colour |
+| `matrix` | How strongly does each item relate to each other one? | `labels:`, `values:` as one list per row (a shorter row leaves its last cells empty), `rowsLabel:`, `colsLabel:`, and `point:` as `[row, column]`; the cells are shaded on Vici's sequential ramp and keep their numbers |
+| `timeline` | When does each thing happen, and how long does it take? | `end:` and `unit:` of the axis, `axis:` values, `spans:` of `{ from:, to:, label: }`, and evenly spaced events: `tokens:` of them from `first:`, every `gap:`; the first is the point |
+
+Kinds to add as topics need them, each drawn the same way: `flow` (boxes and arrows, for a pipeline such as
+retrieval or the agent loop), `tokens` (a text cut into its pieces, for tokenisation and chunking), `scatter`
+(points on a plane, for embeddings and similarity) and `table` (options side by side, such as open and
+closed models). A new kind is a function in `EXHIBITS` in `js/topics.js` and a line in this table.
+
+The script checks each topic file as it loads it. A file without one of the required parts, or with an
+exhibit of a kind it doesn't know, logs what is missing in the console and the topic shows as planned.
+`history/dsai-2026-12/check-dsai.mjs` checks the same, and that the tree keeps its four levels.
+
 ## Update the CV and project overview
 
 The home page's part *Curriculum vitae & project overview* offers five PDFs from `documents/`, one row each:
@@ -163,15 +278,15 @@ Every later push to `main` updates the site. The empty `.nojekyll` file tells Gi
 files as they are.
 
 **Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
-with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261207c` for `css/site.css`,
-`js/site.js` and the two data files. When you change one of those files, change its `?v=` on all three
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261208` for `css/site.css`,
+`js/site.js`, `js/topics.js` and the data files. When you change one of those files, change its `?v=` on all five
 pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
 
 **Own domain.** Under **Settings → Pages → Custom domain**, enter the domain and add the DNS records
 GitHub lists there at your registrar. A Pages site has one custom domain; to use both a `.com` and a
 `.de` address, make one the custom domain and forward the other to it at the registrar. The site's
 address in every byline comes from Vici's `src/brand/profile.json`: when the site moves, change it
-there first, then the byline's globe link on the three pages and the `url` in the home page's
+there first, then the byline's globe link on the five pages and the `url` in the home page's
 structured data.
 
 **Before going live on an own domain**, add a legal notice (Impressum) and a privacy notice: for a
@@ -180,8 +295,9 @@ linked from the footer.
 
 ## Shared header, navigation and footer
 
-The three pages repeat the same header, navigation and footer. A change there, such as a new
-navigation item, goes into all three files. Between 768 and 1023 px, the navigation shows only the
+The five pages repeat the same header, navigation and footer. A change there, such as a new
+navigation item, goes into all five files. The navigation has four items; on `topic.html` the Data science
+& AI item carries `aria-current="true"`, as the topic is part of that tab. Between 768 and 1023 px, the navigation shows only the
 first word of the two long page names (`<span class="site-nav-more">` holds the rest). On phones the
 links fold into a menu behind Vici's toggle; when the menu opens from the keyboard, `js/site.js` moves
 focus to its first link, because in the page the links come before the toggle.
@@ -251,7 +367,7 @@ The look is Vici's, and the site follows its guidelines:
 
 `vici/README.md` names the commit the files come from and the command that copies a newer release.
 Copy `dist/` and `assets/` whole, keep `vici/README.md` in step, change the `?v=` on the `vici/dist/`
-links of all three pages to the new release and commit, then run the checks below and look at the three
+links of all five pages to the new release and commit, then run the checks below and look at the five
 pages in light and dark.
 
 ### Check the pages against Vici
@@ -261,7 +377,7 @@ to this repository's folder, at the commit `vici/README.md` names, and run Vici'
 page from this folder:
 
 ```sh
-for p in index.html prototypes.html articles.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$p" --website; done
+for p in index.html prototypes.html articles.html data-science-ai.html topic.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$p" --website; done
 ```
 
 Each ends on `PAGE OK`. The check reads the HTML files; the cards and entries the data files add are
@@ -282,6 +398,11 @@ prototypes.html          Prototypes, demos & tech-showcases
 articles.html            Articles, events & features
 data/prototypes.js       ← add prototypes, demos and tech-showcases here
 data/articles.js         ← add articles, events and features here
+data/topics.js           ← add Data science & AI topics here (the tree)
+data/topics/<id>.js      ← and an explained topic's explanation here
+js/topics.js             draws the Data science & AI overview and each topic, with its exhibit
+data-science-ai.html     Data science & AI: every topic
+topic.html               one topic, chosen by the address: topic.html?t=temperature
 js/site.js               turns the data files into the key figures, latest articles, cards and entries; focus for the phone menu
 css/site.css             layout of the pages, on top of Vici
 documents/               ← the PDFs of the CV and project overview, offered on the home page

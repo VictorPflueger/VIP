@@ -13,7 +13,7 @@ const ROOT = process.cwd();
 const VICI = resolve(process.env.VICI_DIR || '../ViciDesign');
 const PROTOS = resolve(process.env.PROTOS_DIR || '../protos');
 const BASE = 'f4e4363c9ae1007f559b364c533ce8f86cafbc1f'; // main before the rebuild
-const PAGES = ['index.html', 'prototypes.html', 'articles.html'];
+const PAGES = ['index.html', 'prototypes.html', 'articles.html', 'data-science-ai.html', 'topic.html'];
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const profile = JSON.parse(readFileSync(join(VICI, 'src/brand/profile.json'), 'utf8'));
 
@@ -190,7 +190,8 @@ const gates = {
       const repo = new URL(d.url).pathname.split('/')[1];
       const dir = existsSync(join(PROTOS, `${repo}-gh-pages`)) ? join(PROTOS, `${repo}-gh-pages`) : join(PROTOS, repo);
       const fav = readFileSync(join(dir, 'favicon.svg'), 'utf8');
-      const icon = (fav.match(/Vici(?: 2\.0)?'s ([a-z0-9-]+) icon/) || [])[1];
+      // "Vici's search icon", or since Prototype Ideator's favicon of 7 Dec 2026, "Vici 2.0's sparkle, the icon of its card"
+      const icon = (fav.match(/Vici(?: 2\.0)?'s ([a-z0-9-]+)(?: icon|, the icon)/) || [])[1];
       if (!icon) fail(`${d.name}: no page icon named in ${dir}/favicon.svg`);
       return { name: d.name, group: d.group || 'functional', icon: RENAMED[icon] || icon, code: d.code };
     });

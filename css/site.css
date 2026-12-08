@@ -179,6 +179,120 @@
 .site-entry__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2) var(--vc-space-4); }
 .site-entry__role { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
+/* ---- Data science & AI: the overview (data-science-ai.html) ------------------------------------------- */
+
+/* The areas in Vici's side navigation at the left, sticky on a wide screen; the search and the areas at the
+   right. Each area: its head on the left and its fields in columns on the right, as the home page's parts. */
+.site-dsai { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: var(--vc-space-10); align-items: start; }
+.site-dsai__nav { position: sticky; top: var(--vc-space-6); }
+.site-dsai__nav a { min-height: var(--vc-control-md); display: flex; align-items: center; }
+.site-dsai__search { max-width: var(--vc-container-prose); margin: 0 0 var(--vc-space-6); }
+.site-dsai__legend { max-width: 62ch; margin: 0 0 var(--vc-space-8); color: var(--vc-text-muted); }
+.site-topic-link-sample { color: var(--vc-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.site-dsai__none { margin: var(--vc-space-6) 0 0; }
+.site-area { padding: var(--vc-space-8) 0 var(--vc-space-10); border-top: var(--vc-stroke-thin) solid var(--vc-text); scroll-margin-top: var(--vc-space-6); }
+.site-area[hidden],
+.site-field[hidden],
+.site-topic-list li[hidden] { display: none; }
+.site-area__head { margin: 0 0 var(--vc-space-6); }
+.site-area h2 { margin: 0; font-size: var(--vc-font-size-4xl); line-height: 1.1; }
+.site-area__head p { max-width: 62ch; margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); }
+.site-area__head .site-area__count { font-size: var(--vc-font-size-sm); }
+.site-area__fields { columns: 3 17rem; column-gap: var(--vc-space-8); }
+.site-field { break-inside: avoid; margin: 0 0 var(--vc-space-8); border-top: var(--vc-stroke-thin) solid var(--vc-border); padding-top: var(--vc-space-4); }
+.site-field h3 { margin: 0; font-family: var(--vc-font-text); font-size: var(--vc-font-size-lg); line-height: 1.35; }
+.site-field__summary { margin: var(--vc-space-2) 0 var(--vc-space-3); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+
+/* the topics of a field: a list without bullets, a topic's own topics indented under a hairline */
+.site-topic-list { margin: 0; padding: 0; list-style: none; }
+.site-topic-list > li { margin: 0; padding: 0; }
+.site-topic-list > li::before { display: none; }
+.site-topic-list .site-topic-list { margin: 0 0 var(--vc-space-1) var(--vc-space-1); padding-left: var(--vc-space-4); border-left: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.site-topic-list a,
+.site-topic-list .site-topic-planned { display: inline-flex; align-items: center; min-height: var(--vc-control-md); }
+.site-topic-link { color: var(--vc-text); font-weight: var(--vc-weight-semibold); text-decoration: underline; text-decoration-color: var(--vc-border); text-underline-offset: 0.2em; }
+.site-topic-link:hover { text-decoration-color: currentColor; }
+.site-topic-planned { color: var(--vc-text-muted); }
+.site-field h3 .site-topic-planned { color: var(--vc-text); }
+.site-topic-list__note { color: var(--vc-text-muted); }
+
+/* ---- Data science & AI: one topic (topic.html) ------------------------------------------------------- */
+
+.site-topic-head .vc-breadcrumb { margin: 0 0 var(--vc-space-5); }
+.site-topic-head .vc-breadcrumb a,
+.site-topic-head .vc-breadcrumb span { display: inline-flex; align-items: center; min-height: var(--vc-control-md); color: var(--vc-on-band-muted); }
+.site-topic-head .vc-breadcrumb [aria-current] { color: var(--vc-on-band); }
+.site-topic-head h1 { max-width: 24ch; }
+/* the one sentence, the topic's claim, in the serif with its point under the highlighter */
+.site-topic-head p { max-width: 40ch; color: var(--vc-on-band); font-family: var(--vc-font-display); font-size: var(--vc-font-size-2xl); line-height: 1.3; }
+
+.site-topic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: var(--vc-space-12); align-items: start; }
+.site-topic__main { max-width: 46rem; }
+.site-topic__nav { position: sticky; top: var(--vc-space-6); }
+.site-topic__nav a { min-height: var(--vc-control-md); display: flex; align-items: center; }
+.site-topic__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-3) var(--vc-space-6); margin: 0 0 var(--vc-space-8); }
+.site-topic__before { margin: 0; color: var(--vc-text-muted); }
+.site-topic__before a { display: inline-flex; align-items: center; min-height: var(--vc-control-md); }
+.site-topic__part { padding: var(--vc-space-8) 0 0; margin: var(--vc-space-8) 0 0; border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.site-topic__meta + .site-topic__part { margin-top: 0; }
+.site-topic__part h2 { margin: 0 0 var(--vc-space-4); font-size: var(--vc-font-size-3xl); line-height: 1.15; }
+.site-topic__prose,
+.site-topic__steps { max-width: 62ch; font-size: var(--vc-font-size-lg); line-height: var(--vc-leading-relaxed); }
+p.site-topic__prose { margin: 0 0 var(--vc-space-5); }
+.site-topic__steps,
+ul.site-topic__prose { margin: 0; }
+.site-topic__steps > li + li,
+ul.site-topic__prose > li + li { margin-top: var(--vc-space-3); }
+.site-topic__terms { max-width: 46rem; }
+.site-topic__sources { margin: 0; }
+.site-topic__sources a { display: inline-flex; align-items: center; min-height: var(--vc-control-md); }
+.site-topic__checked { margin: var(--vc-space-4) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.site-topic .vc-empty { margin: 0; }
+
+/* an exhibit's control (a segmented control for its views) sits over the figure, its name beside it */
+.site-exhibit { display: grid; gap: var(--vc-space-5); }
+.site-exhibit__control-label { font-weight: var(--vc-weight-semibold); }
+/* each option a full 40 px target, as every target on this site (Vici's options are 32 px inside the control's 4 px frame) */
+.site-exhibit__control > label > span { min-height: var(--vc-control-md); }
+.site-exhibit > .site-exhibit__control-label + .site-exhibit__control { margin-top: calc(-1 * var(--vc-space-3)); justify-self: start; }
+
+/* matrix: a table shaded on Vici's sequential ramp; the light steps take the text colour, the dark ones the
+   inverse text colour, so every value keeps its contrast in both themes. The middle step, 4, is left out: it is
+   the same merlot in both themes and neither text colour reaches 4.5:1 on it in the light theme. */
+.site-matrix-wrap { max-width: 100%; }
+.site-matrix { border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
+.site-matrix th { padding: var(--vc-space-2); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); text-align: left; white-space: nowrap; }
+.site-matrix thead th { vertical-align: bottom; }
+.site-matrix__corner span { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+.site-heat { min-width: 2.75rem; height: 2.75rem; padding: 0 var(--vc-space-2); text-align: center; font-size: var(--vc-font-size-sm); }
+.site-heat--off { border: var(--vc-stroke-thin) dashed var(--vc-border-subtle); }
+.site-heat--1 { background: var(--vc-seq-1); color: var(--vc-text); }
+.site-heat--2 { background: var(--vc-seq-2); color: var(--vc-text); }
+.site-heat--3 { background: var(--vc-seq-3); color: var(--vc-text); }
+.site-heat--5 { background: var(--vc-seq-5); color: var(--vc-text-inverse); }
+.site-heat--6 { background: var(--vc-seq-6); color: var(--vc-text-inverse); }
+.site-heat--7 { background: var(--vc-seq-7); color: var(--vc-text-inverse); }
+/* the point: its value in bold inside a 2 px ink frame, since every cell already carries a shade */
+.site-heat.is-point { box-shadow: inset 0 0 0 var(--vc-stroke-thick) var(--vc-text); font-weight: var(--vc-weight-bold); }
+
+/* timeline: spans over a track of ticks over an axis, every position a share of the axis's length */
+.site-timeline { position: relative; padding: 0 var(--vc-space-6) 0 0; }
+.site-timeline__spans,
+.site-timeline__track,
+.site-timeline__axis { position: relative; }
+.site-timeline__spans { min-height: 4.5rem; }
+.site-timeline__span {
+  position: absolute; bottom: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%);
+  padding: 0 var(--vc-space-1) var(--vc-space-2); border-bottom: var(--vc-stroke-thin) solid var(--vc-text);
+  border-left: var(--vc-stroke-thin) solid var(--vc-text); font-size: var(--vc-font-size-sm); line-height: 1.3;
+}
+.site-timeline__track { height: 3rem; border-bottom: var(--vc-stroke-thin) solid var(--vc-chart-axis); }
+.site-timeline__tick { position: absolute; bottom: 0; left: calc(var(--at) * 1%); width: 2px; height: 1.25rem; background: var(--vc-data-rest); }
+.site-timeline__tick.is-point { width: 4px; height: 2.5rem; background: var(--vc-data-point); }
+.site-timeline__axis { height: 1.75rem; color: var(--vc-chart-axis); font-size: var(--vc-font-size-sm); font-variant-numeric: tabular-nums; }
+.site-timeline__axis > span { position: absolute; top: var(--vc-space-1); left: calc(var(--at) * 1%); transform: translateX(-50%); white-space: nowrap; }
+.site-timeline__axis > span:first-child { transform: none; }
+
 /* ---- footer -------------------------------------------------------------------------------------- */
 
 /* The footer's links and the byline's are targets of at least 40 px, as every target on this site. */
@@ -197,6 +311,10 @@
   .site-part { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-8); }
   .site-part__head,
   .site-part__body { padding-inline: 0; }
+  .site-dsai,
+  .site-topic { grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-8); }
+  .site-dsai__nav,
+  .site-topic__nav { position: static; }
 }
 @media (max-width: 39.99em) {
   .site-cover .vc-claim { font-size: var(--vc-font-size-4xl); }

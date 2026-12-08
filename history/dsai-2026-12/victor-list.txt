@@ -1,0 +1,72 @@
+Ai Engineering
+AI Algorithms
+Prototyping
+Skills & Plugins
+Data Quality Management
+Data Visualization
+RAG
+LLM metrics
+Frontier Models
+Data Visualization
+LangChain
+LangGraph
+LangSmith
+Langfuse
+Langflow
+LangExtract
+Agentic AI (Overall)
+Agentic AI (For long horizon tasks)
+Red Teaming
+Guardrailing
+Chunking
+Embedding
+Evaluation
+Time To First Tokem
+Inter Token latency
+Throughput
+APIs
+Ontology
+Tokenization
+Transformer
+Architecture
+Self-Attention
+Context Windows
+Temperature
+Top-P
+Prompt Engineering
+System Prompting
+Few-Shot Prompting
+Structured Outputs
+Dimensionality
+Prompt Chaching
+Cache-friendly
+Prompt Order
+Token Pricing
+Token Estimation
+Hallucination
+Grounding with IDs
+Model Selection
+KV Cache
+Chain of Thought
+Reasoning Models
+Multimodal Inputs
+Open vs Closed Models
+Free LLM APIs
+Fine-tunin with LoRA
+QLoRA
+Quantization
+Distillation
+Async Programming
+OOP
+Error Handling
+CleanCode
+TypeHints
+Logging
+Unit Testing with pytest
+Integration testing
+Git and GitHub
+uv
+Ruff
+mypy
+AI Coding assistants
+Blocking Calls in Async Code

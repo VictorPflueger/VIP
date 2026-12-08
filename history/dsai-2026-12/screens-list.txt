@@ -1,0 +1,309 @@
+# Topics read from the 19 screenshots Victor sent on 8 Dec 2026, one per line, duplicates removed.
+# Section names of the lists (architecture, model types, …) are left out; their topics are here.
+transformers
+attention
+tokenisation
+context window
+embeddings
+KV cache
+pre-training
+post-training
+SFT
+LoRA
+RLHF
+DPO
+GRPO
+synthetic data
+dense models
+mixture of experts
+quantisation
+knowledge distillation
+teacher model
+student model
+FlashAttention
+PagedAttention
+tensor parallelism
+data parallelism
+pipeline parallelism
+expert parallelism
+dynamic batching
+API vs self-hosting
+vLLM
+continuous batching
+INT8/4-bit quant
+local models (GGUF)
+GPU memory
+GPU vs API cost
+autoscaling
+cold starts
+serverless inference
+speculative decoding
+model versioning
+canary releases
+shadow traffic
+drift monitoring
+latency SLOs
+multi-region
+fallback providers
+cost dashboards
+prompt injection
+indirect injection
+jailbreaks
+OWASP LLM Top 10
+input guardrails
+output validation
+PII redaction
+data leakage
+least-privilege tools
+tool sandboxing
+secrets management
+agent authorization
+human approval
+RAG access control
+MCP server trust
+data poisoning
+content moderation
+audit logs
+abuse rate limits
+red teaming
+model routing
+fallbacks
+semantic caching
+prefix caching
+token budgets
+streaming responses
+time to first token
+throughput vs latency
+LLM gateway
+provider rate limits
+batch inference
+async pipelines
+multi-tenancy
+RAG vs fine-tuning
+context management
+queue-based agents
+idempotent tools
+observability
+cost per request
+cost optimization
+golden datasets
+error analysis
+LLM as a judge
+pairwise comparison
+rubric scoring
+faithfulness
+answer relevance
+context precision
+context recall
+tool-call accuracy
+trajectory evals
+regression suites
+evals in CI
+online evals
+A/B tests
+user feedback
+tracing
+prompt versioning
+cost & latency evals
+red-team evals
+tool calling
+agent loop
+ReAct
+planning
+reflection
+short-term memory
+long-term memory
+MCP servers
+MCP clients
+context engineering
+context compaction
+multi-agent handoffs
+orchestrator-worker
+state & checkpoints
+human in the loop
+stop conditions
+error recovery
+agent frameworks
+A2A protocol
+computer use
+cosine similarity
+chunking
+vector databases
+pgvector
+HNSW index
+metadata filters
+BM25
+hybrid search
+reranking
+query rewriting
+HyDE
+contextual retrieval
+parent-child chunks
+document parsing
+citations
+GraphRAG
+agentic RAG
+recall@k
+MRR & nDCG
+tokenization
+self-attention
+temperature & top-p
+system prompts
+few-shot prompting
+structured outputs
+function calling
+reasoning models
+prompt caching
+token pricing
+hallucinations
+multimodal input
+streaming
+fine-tune vs prompt
+quantization
+distillation
+HTTP & REST
+API design
+auth JWT/OAuth
+Postgres
+indexes
+transactions
+Redis caching
+rate limiting
+message queues
+background jobs
+webhooks
+idempotency
+retries & backoff
+timeouts
+WebSockets/SSE
+Docker
+CI/CD
+logging
+metrics & alerts
+load balancing
+Docker Compose
+CI/CD pipelines
+GitHub Actions
+eval gates in CI
+environment configs
+cloud deployment (AWS/GCP/Azure)
+serverless functions
+infrastructure as code
+health checks
+alerts and dashboards
+rollbacks
+blue/green deployments
+rolling deployments
+Kubernetes basics
+GPU instances
+Ollama for local models
+feature flags
+model registry
+experiment tracking with MLflow
+pipeline orchestration with Airflow
+container image scanning
+dependency scanning
+indirect prompt injection
+data privacy
+authorization for agents
+human approval for actions
+access control in RAG
+audit logging
+OWASP Top 10 for LLMs
+fail-open vs fail-closed
+memory poisoning
+never trust client-sent history
+API key rotation
+failure handling
+synthetic test data
+regression evals in CI
+multi-turn evals
+multi-session evals
+hallucination detection
+A/B testing prompts
+A/B testing models
+Langfuse
+Opik
+P95 latency
+judge calibration
+repeat runs for flaky results
+tool call accuracy
+human labeling
+prompt drift checks
+OpenTelemetry for LLMs
+user feedback loops
+interleaving
+multi-armed bandits
+data drift
+model drift
+REST APIs
+FastAPI
+HTTP and status codes
+async and await
+streaming with SSE
+SQL
+database indexing
+transactions and ACID
+ORM with SQLAlchemy
+database migrations with Alembic
+caching with Redis
+authentication with JWT
+input validation with Pydantic
+idempotency keys
+retries with backoff
+logging and monitoring
+error tracking
+OAuth 2.0
+REST API design
+layered architecture
+SQL vs NoSQL
+pagination
+file uploads to S3
+WebSockets
+tool execution workflows
+tool design
+the agent loop
+ReAct pattern
+intent classification
+fallback for bad model output
+web search tool
+external API integration
+LangGraph
+state and checkpoints
+memory extraction
+memory updates and conflicts
+memory retrieval
+research/writer split
+orchestrator-worker pattern
+parallel steps
+skip the LLM when you can
+tool call validation
+MCP vs API vs tool call
+agent skills
+OpenAI Agents SDK
+harness engineering
+memory consolidation
+async memory writes
+explicit memory
+time-aware memory
+conversation history search
+memory cold start
+validate memory before saving
+checkpoint pruning
+context window management
+circuit breakers
+async job pipelines
+multi-tenant design
+CDNs
+model fallbacks
+LLM gateways (LiteLLM)
+load shedding
+single-flight locks
+inference serving with vLLM
+data collection and ingestion
+chunking strategies
+metadata filtering
+BM25 keyword search
+HNSW indexes
+parent-child chunking
+MRR and nDCG
