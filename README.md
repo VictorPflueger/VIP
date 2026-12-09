@@ -1,6 +1,6 @@
 # Victor Pflüger · personal website
 
-A static website with five pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0.0,
+A static website with six pages, built with [Vici](https://victorpflueger.github.io/ViciDesign/index.html) 2.0.0,
 Victor's own design system: white paper and merlot ink, a merlot band across the top, one rose highlighter
 on the point, Source Serif 4 for claims and headings, Source Sans 3 for everything else, square corners and
 hairline rules. The home page is Vici's landing starter filled in. Every page ends with the "Built by"
@@ -16,6 +16,7 @@ works when `index.html` is opened straight from disk. Live at
 | Prototypes, demos & tech-showcases | `prototypes.html` | One card per prototype, demo or tech-showcase, from `data/prototypes.js`, in two parts: functional, then methodological |
 | Articles, events & features | `articles.html` | One entry per article, event or feature, from `data/articles.js`, grouped by year |
 | Data science & AI | `data-science-ai.html` | Every topic of the tab in its area and field, from `data/topics.js`, with a search; the explained ones link to their page |
+| Vici Design System | `vici-design.html` | What Vici is, four figures about it, what it does, and two buttons: the docs and the ViciDesign repository. Written in the page itself; see [Update the Vici Design System page](#update-the-vici-design-system-page) |
 | One topic | `topic.html?t=<id>` | One topic explained in the explanation system below, from `data/topics/<id>.js`; a topic still planned says so |
 
 The lists live in data files. Adding something means editing one file (two for an explained topic); the HTML stays as it is.
@@ -230,6 +231,19 @@ The script checks each topic file as it loads it. A file without one of the requ
 exhibit of a kind it doesn't know, logs what is missing in the console and the topic shows as planned.
 `history/dsai-2026-12/check-dsai.mjs` checks the same, and that the tree keeps its four levels.
 
+## Update the Vici Design System page
+
+`vici-design.html` describes Vici from its own repository (`PRODUCT.md`, `README.md` and the docs). Its text
+lives in the page. Two rules hold for it:
+
+- **The figures are measured.** Each of the four values carries `data-fact="icons"`, `"starters"`, `"pairs"` or
+  `"themes"`. After a Vici release, run `node history/vici-tab-2026-12/check-vici-tab.mjs facts` with a clone
+  of ViciDesign main in `VICI_MAIN` (default `../ViciDesign`): it counts the icons and starters, reads the
+  colour pairs from Vici's `check-tokens.mjs` and names any value that no longer matches.
+- **Vici is linked only by buttons.** One button opens the docs, and the repository has exactly one button, styled
+  like the profile buttons on the home page. Don't add text links to Vici's repository;
+  `check-vici-tab.mjs links` fails if one appears.
+
 ## Update the CV and project overview
 
 The home page's part *Curriculum vitae & project overview* offers five PDFs from `documents/`, one row each:
@@ -294,7 +308,7 @@ pages (the date of the change will do), or returning visitors may see the new pa
 GitHub lists there at your registrar. A Pages site has one custom domain; to use both a `.com` and a
 `.de` address, make one the custom domain and forward the other to it at the registrar. The site's
 address in every byline comes from Vici's `src/brand/profile.json`: when the site moves, change it
-there first, then the byline's globe link on the five pages and the `url` in the home page's
+there first, then the byline's globe link on the six pages and the `url` in the home page's
 structured data.
 
 **Before going live on an own domain**, add a legal notice (Impressum) and a privacy notice: for a
@@ -303,8 +317,8 @@ linked from the footer.
 
 ## Shared header, navigation and footer
 
-The five pages repeat the same header, navigation and footer. A change there, such as a new
-navigation item, goes into all five files. The navigation has four items; on `topic.html` the Data science
+The six pages repeat the same header, navigation and footer. A change there, such as a new
+navigation item, goes into all six files. The navigation has five items; on `topic.html` the Data science
 & AI item carries `aria-current="true"`, as the topic is part of that tab. Between 768 and 1023 px, the navigation shows only the
 first word of the two long page names (`<span class="site-nav-more">` holds the rest). On phones the
 links fold into a menu behind Vici's toggle; when the menu opens from the keyboard, `js/site.js` moves
@@ -375,7 +389,7 @@ The look is Vici's, and the site follows its guidelines:
 
 `vici/README.md` names the commit the files come from and the command that copies a newer release.
 Copy `dist/` and `assets/` whole, keep `vici/README.md` in step, change the `?v=` on the `vici/dist/`
-links of all five pages to the new release and commit, then run the checks below and look at the five
+links of all six pages to the new release and commit, then run the checks below and look at the six
 pages in light and dark.
 
 ### Check the pages against Vici
@@ -411,6 +425,7 @@ data/topics/<id>.js      ← and an explained topic's explanation here
 js/topics.js             draws the Data science & AI overview and each topic, with its exhibit
 data-science-ai.html     Data science & AI: every topic
 topic.html               one topic, chosen by the address: topic.html?t=temperature
+vici-design.html         Vici Design System: what Vici is and does, with buttons to its docs and repository
 js/site.js               turns the data files into the key figures, latest articles, cards and entries; focus for the phone menu
 css/site.css             layout of the pages, on top of Vici
 documents/               ← the PDFs of the CV and project overview, offered on the home page
