@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Everything this page needs comes from this site: no fonts, scripts, images or trackers from
+       anywhere else, and the browser enforces it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Victor Pflüger">
+  <meta name="description" content="Vici is the design system Victor Pflüger built for his prototypes, demos, presentations and websites: what it is, what it does, and a link to its documentation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vici Design System · Victor Pflüger">
+  <meta property="og:description" content="Vici is the design system Victor Pflüger built for his prototypes, demos, presentations and websites: what it is, what it does, and a link to its documentation.">
+  <title>Vici Design System · Victor Pflüger</title>
+  <link rel="icon" href="vici/assets/logo/favicon.svg" type="image/svg+xml">
+
+  <!-- The look comes from Victor's design system Vici, copied unchanged into vici/. vici-theme.js sets the
+       reader's light or dark choice before the page is drawn. -->
+  <link rel="stylesheet" href="vici/dist/vici.min.css?v=2.0.0-bc5a0e6">
+  <link rel="stylesheet" href="css/site.css?v=20261208b">
+  <script src="vici/dist/vici-theme.js?v=2.0.0-bc5a0e6"></script>
+  <script src="vici/dist/vici.js?v=2.0.0-bc5a0e6" defer></script>
+</head>
+<body>
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <a class="vc-header__brand" href="index.html"><img src="vici/assets/logo/vertex/dark.svg" alt="" width="29" height="26">Victor Pflüger</a>
+      <nav class="vc-header__nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="prototypes.html">Prototypes<span class="site-nav-more">, demos &amp; tech-showcases</span></a>
+        <a href="articles.html">Articles<span class="site-nav-more">, events &amp; features</span></a>
+        <a href="data-science-ai.html">Data science &amp; AI</a>
+        <a href="vici-design.html" aria-current="page">Vici Design System</a>
+      </nav>
+      <div class="vc-header__actions">
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button vc-header__toggle" aria-expanded="false" aria-labelledby="tip-menu"><span class="vc-icon vc-icon--menu" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-menu">Menu</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="site-page-head vc-band" aria-labelledby="page-title">
+      <h1 id="page-title">Vici Design System</h1>
+      <p>Vici is the design system I built for my prototypes, demos, presentations and websites, this one included. It makes everything I build one family that is visibly mine, and it carries the rules my prototype reviews taught me.</p>
+      <!-- The only links to Vici: the docs and the repository, as buttons (Victor's choice, 9 Dec 2026). -->
+      <div class="vc-cluster site-page-head__actions">
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://victorpflueger.github.io/ViciDesign/index.html"><span class="vc-icon vc-icon--book" aria-hidden="true"></span>Open the documentation</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://github.com/VictorPflueger/ViciDesign"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="vc-platform-mark" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span><span data-vc-verbatim>ViciDesign</span> on GitHub</span></a>
+      </div>
+    </section>
+
+    <!-- What Vici is, from its PRODUCT.md and README.md (ViciDesign main e9d245c). -->
+    <section class="site-part" id="what" aria-labelledby="what-title">
+      <div class="site-part__head">
+        <h2 id="what-title">What Vici is</h2>
+        <blockquote class="site-quote"><p>Every screen is a consulting exhibit.</p></blockquote>
+      </div>
+      <div class="site-part__body site-prose">
+        <p>Vici is one stylesheet, a small optional script, design tokens, icons, five starters and themes for other tools. It is plain web code: nothing to install, no framework and nothing loaded from another server, so a page built on it works offline and straight from disk.</p>
+        <p>A screen built with Vici reads like an exhibit in a consulting deck: one claim as its title, numbered exhibits that prove it, the point marked with a rose highlighter and the rest in grey, and a source under each. Merlot ink on white paper, square corners and hairline rules, set in Source Serif 4, Source Sans 3 and Source Code Pro.</p>
+        <p>I build with it, and so do the AI agents that work for me. The aim is that either of us gets from a cold start to a working page that is visibly mine in five minutes.</p>
+      </div>
+    </section>
+
+    <!-- The figures are measured from ViciDesign main by history/vici-tab-2026-12/check-vici-tab.mjs facts:
+         keep data-fact on each value so the check finds it. -->
+    <section class="site-figures" aria-label="Vici in figures">
+      <div class="vc-figures">
+        <article class="vc-stat">
+          <p class="vc-stat__label">Icons</p>
+          <p class="vc-stat__value" data-fact="icons">86</p>
+          <p class="vc-stat__note">line icons drawn for Vici on a 24 px grid</p>
+        </article>
+        <article class="vc-stat">
+          <p class="vc-stat__label">Starters</p>
+          <p class="vc-stat__value" data-fact="starters">5</p>
+          <p class="vc-stat__note">whole pages to copy and fill in</p>
+        </article>
+        <article class="vc-stat">
+          <p class="vc-stat__label">Colour pairs checked</p>
+          <p class="vc-stat__value" data-fact="pairs">186</p>
+          <p class="vc-stat__note">for contrast in light and dark, by every build</p>
+        </article>
+        <article class="vc-stat">
+          <p class="vc-stat__label">Themes for other tools</p>
+          <p class="vc-stat__value" data-fact="themes">4</p>
+          <p class="vc-stat__note"><span data-vc-verbatim>Power BI</span>, Streamlit, Python, <span data-vc-verbatim>Tailwind CSS</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-part" id="functions" aria-labelledby="functions-title">
+      <div class="site-part__head">
+        <h2 id="functions-title">What it does</h2>
+        <p>What Vici gives every page I build.</p>
+      </div>
+      <div class="site-part__body">
+        <ul class="site-fields">
+          <li><h3>Components for prototypes</h3><p>Buttons, forms, navigation, tables and dialogs, and the parts of an exhibit: the claim, key figures, bars and the decision bar where a person decides. Reports print as a deck on A4 landscape.</p></li>
+          <li><h3>Five starters</h3><p>Whole pages to copy: an app prototype, a demo of figures, a blank prototype under a strict security policy, a personal website and a presentation. This website began as the personal website starter.</p></li>
+          <li><h3>Presentations</h3><p>A deck that runs one slide at a time with the arrow keys or a clicker, reads as a page on any screen and prints as a handout, all from one web page.</p></li>
+          <li><h3>Light and dark, accessible by default</h3><p>Every colour pair meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level <span data-vc-verbatim>AA</span> in both themes, and the build checks it. Visible focus, full keyboard use, reduced motion and reflow down to 320 px.</p></li>
+          <li><h3>Signed and explained</h3><p>Every page ends with a “Built by” byline. Every prototype, demo, challenge and showcase opens with a short guide that tells a presenter what to show and what to say.</p></li>
+          <li><h3>Rules the build checks</h3><p>What real prototype reviews taught me ships as rules: an AI notice before a live model run, keys kept for the session only, names instead of record numbers, targets of at least 40 px. A page that breaks one fails its check.</p></li>
+          <li><h3>Themes for other tools</h3><p><span data-vc-verbatim>Power BI</span>, Streamlit, Python and <span data-vc-verbatim>Tailwind CSS</span> take the same colours and type, generated from the same tokens as the stylesheet.</p></li>
+          <li><h3>Built for AI agents</h3><p>A brief for every prototype and a Vici plugin for Claude, so an agent starting cold builds a page with Vici and checks it before I see it.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="site-close vc-band" id="docs" aria-labelledby="docs-title">
+      <h2 id="docs-title">See it at work</h2>
+      <p>The documentation shows every component with live examples and code to copy, and explains each rule.</p>
+      <div class="vc-cluster">
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://victorpflueger.github.io/ViciDesign/index.html"><span class="vc-icon vc-icon--book" aria-hidden="true"></span>Open the documentation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vc-footer site-footer">
+    <div class="vc-container vc-container--wide">
+      <div class="vc-footer__grid">
+        <div>
+          <p class="vc-footer__title">Victor Pflüger</p>
+          <p>Data Science &amp; AI · Berlin</p>
+        </div>
+        <nav aria-label="Pages">
+          <p class="vc-footer__title">Pages</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="prototypes.html">Prototypes, demos &amp; tech-showcases</a></li>
+            <li><a href="articles.html">Articles, events &amp; features</a></li>
+            <li><a href="data-science-ai.html">Data science &amp; AI</a></li>
+            <li><a href="vici-design.html">Vici Design System</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="vc-footer__title">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/victorpflueger" rel="me">LinkedIn</a></li>
+            <li><a href="https://github.com/VictorPflueger" rel="me">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="vc-footer__bottom">
+        <span>© 2026 Victor Pflüger</span>
+        <span><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>No cookies, no tracking, nothing loaded from other sites.</span>
+        <span>Built with <a href="https://victorpflueger.github.io/ViciDesign/index.html">Vici</a></span>
+        <p class="vc-byline">
+          <span class="vc-byline__label">Built by</span>
+          <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+            <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+            <span class="vc-byline__name">Victor Pflüger</span>
+            <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+            <span class="vc-visually-hidden"> on LinkedIn</span>
+          </a>
+          <span class="vc-tooltip-anchor">
+            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+            <span class="vc-tooltip" aria-hidden="true">Website</span>
+          </span>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

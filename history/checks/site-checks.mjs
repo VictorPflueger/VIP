@@ -13,7 +13,7 @@ const ROOT = process.cwd();
 const VICI = resolve(process.env.VICI_DIR || '../ViciDesign');
 const PROTOS = resolve(process.env.PROTOS_DIR || '../protos');
 const BASE = 'f4e4363c9ae1007f559b364c533ce8f86cafbc1f'; // main before the rebuild
-const PAGES = ['index.html', 'prototypes.html', 'articles.html', 'data-science-ai.html', 'topic.html'];
+const PAGES = ['index.html', 'prototypes.html', 'articles.html', 'data-science-ai.html', 'topic.html', 'vici-design.html'];
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const profile = JSON.parse(readFileSync(join(VICI, 'src/brand/profile.json'), 'utf8'));
 
@@ -169,7 +169,7 @@ const gates = {
       for (const a of r.all) {
         if (repo.test(a.href)) fail(`${p}: links to this site's repository`);
         const isProfile = /linkedin\.com|^https:\/\/github\.com\/VictorPflueger\/?$/i.test(a.href);
-        const isCode = /^https:\/\/github\.com\/VictorPflueger\/[^/]+/.test(a.href) && a.inCard;
+        const isCode = (/^https:\/\/github\.com\/VictorPflueger\/[^/]+/.test(a.href) && a.inCard) || (p === 'vici-design.html' && a.href === 'https://github.com/VictorPflueger/ViciDesign');
         if (/linkedin\.com/.test(a.href) && a.href !== profile.linkedin) fail(`${p}: LinkedIn address ${a.href} is not profile.json's`);
         if (/github\.com/i.test(a.href) && !isCode && a.href !== profile.github) fail(`${p}: GitHub address ${a.href} is not profile.json's`);
         if (isProfile && !a.inByline && !/\bme\b/.test(a.rel)) fail(`${p}: profile link ${a.href} in ${a.where} without rel="me"`);
