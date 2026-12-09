@@ -134,6 +134,17 @@ window.PROTOTYPES = [
     tags: ["Physical AI", "Agentic AI", "Logistics"],
     note: "Free simulation, no API key needed. Fictional retailer, no client data.",
   },
+  {
+    name: "Reefer Watch",
+    kind: "prototype",
+    subtitle: "Container maintenance at sea",
+    description: "An app and three AI agents that help a ship’s crew keep refrigerated containers working, from the bay plan to the alarm, the repair report and the cheapest port for spare parts.",
+    url: "https://victorpflueger.github.io/ContainerMaintenance/",
+    code: "https://github.com/VictorPflueger/ContainerMaintenance",
+    icon: "cube",
+    tags: ["Agentic AI", "Maritime"],
+    note: "Free simulation, no API key needed. Fictional ship, no client data.",
+  },
 
   // Methodological prototypes and tools: the page's second part (group: "methodological").
   {

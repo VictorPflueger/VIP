@@ -300,7 +300,7 @@ Every later push to `main` updates the site. The empty `.nojekyll` file tells Gi
 files as they are.
 
 **Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
-with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261208b` for `css/site.css`,
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261209` for `css/site.css`,
 `js/site.js`, `js/topics.js` and the data files. When you change one of those files, change its `?v=` on all five
 pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
 
