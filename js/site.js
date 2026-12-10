@@ -202,6 +202,8 @@
     }
     var item = {
       name: entry.name.trim(),
+      // the language of the name, e.g. "de", when it is not the page's English
+      lang: isText(entry.lang) && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(entry.lang.trim()) ? entry.lang.trim() : "",
       kind: kind,
       group: group,
       subtitle: isText(entry.subtitle) ? entry.subtitle.trim() : "",
@@ -276,6 +278,7 @@
     var title = el("h3", "vc-card__title");
     var link = el("a", "vc-card__link", item.name);
     link.href = item.url;
+    if (item.lang) link.lang = item.lang;
     title.appendChild(link);
     titles.appendChild(title);
     if (item.subtitle) titles.appendChild(el("p", "vc-card__meta", item.subtitle));

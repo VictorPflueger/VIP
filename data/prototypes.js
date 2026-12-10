@@ -8,6 +8,8 @@
  * block.
  *
  *   name         Card title.                                                         (required)
+ *   lang         The language of the name, when it is not English, e.g. "de" for a  (optional)
+ *                German name; the page marks it so screen readers say it right.
  *   kind         What it is: "prototype", "demo" or "showcase"; shown as the card's     (optional)
  *                first tag, and the card's hint reads "Open the prototype", "Open the
  *                demo" or "Open the showcase". Without a kind, the card is a prototype.
@@ -144,6 +146,30 @@ window.PROTOTYPES = [
     icon: "cube",
     tags: ["Agentic AI", "Maritime"],
     note: "Free simulation, no API key needed. Fictional ship, no client data.",
+  },
+  {
+    name: "Feinplaner",
+    lang: "de",
+    kind: "prototype",
+    subtitle: "Construction timetables on time",
+    description: "Shows in five steps how AI clears a rail network company’s backlog of construction timetables: it sorts train runs by deadline, drafts a timetable for each and checks it against six rules, and a person approves it.",
+    url: "https://victorpflueger.github.io/FPE-Prototyp/",
+    code: "https://github.com/VictorPflueger/FPE-Prototyp",
+    icon: "timetable",
+    tags: ["Generative AI", "Rail"],
+    note: "Free simulation with synthetic data, no API key needed. In German.",
+  },
+  {
+    name: "Fplo Lotse",
+    lang: "de",
+    kind: "prototype",
+    subtitle: "Late timetable orders, read and checked",
+    description: "Shows in six steps how an assistant with AI helps a railway company read, check and act on a late timetable order (Fplo). The planner decides, the assistant does the routine work.",
+    url: "https://victorpflueger.github.io/FPLO-Prototyp/",
+    code: "https://github.com/VictorPflueger/FPLO-Prototyp",
+    icon: "memo",
+    tags: ["Generative AI", "Rail"],
+    note: "Free simulation with invented data, no API key needed. In German.",
   },
 
   // Methodological prototypes and tools: the page's second part (group: "methodological").
