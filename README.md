@@ -40,6 +40,7 @@ The lists live in data files. Adding something means editing one file (two for a
 ```js
   {
     name: "Rebate Hunter",                                   // card title (required)
+    lang: "de",                                              // optional: the name's language, if not English
     kind: "prototype",                                       // prototype, demo or showcase (default: prototype)
     group: "functional",                                     // functional or methodological (default: functional)
     subtitle: "Procurement Rebate Hunter",                   // one line under the title
@@ -61,6 +62,10 @@ a coloured shape. An unknown icon name logs a warning in the console and the car
 prototype's own picture also works: put it into `images/prototypes/` (a square image, at least 96 px) and
 give its path instead; it is shown as it is, at 48 px. With no entries at all, the page shows Vici's
 empty state with a link to my GitHub profile.
+
+Give `lang` when the name is not English, such as `"de"` for Feinplaner: the page marks the title with
+that language, so screen readers say it right. Say in the `note` when the prototype itself is only in
+German.
 
 The `group` decides which part of the page the card sits in:
 *Functional prototypes, demos & tech-showcases* (`functional`, the default) or
@@ -300,7 +305,7 @@ Every later push to `main` updates the site. The empty `.nojekyll` file tells Gi
 files as they are.
 
 **Cache versions.** Browsers keep the site's styles and scripts for a while, so every page asks for them
-with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261209` for `css/site.css`,
+with a version: `vici/dist/…?v=2.0.0-bc5a0e6` for Vici's files and `?v=20261210` for `css/site.css`,
 `js/site.js`, `js/topics.js` and the data files. When you change one of those files, change its `?v=` on all five
 pages (the date of the change will do), or returning visitors may see the new pages with the old styles.
 

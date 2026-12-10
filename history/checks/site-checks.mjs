@@ -119,10 +119,10 @@ const gates = {
       log.errors.forEach((m) => fail(`${at}: page error ${m}`));
       log.requests.filter((u) => !/^(file|data):/.test(u)).forEach((u) => fail(`${at}: request to ${u}`));
       const cards = await page.evaluate(() => document.querySelectorAll('.vc-card').length);
-      if (p === 'prototypes.html' && cards < 14) fail(`${at}: the list did not render (${cards})`);
+      if (p === 'prototypes.html' && cards < 16) fail(`${at}: the list did not render (${cards})`);
       if (p === 'index.html') {
         const r = await page.evaluate(() => ({ count: document.querySelector('[data-count="prototypes"]').textContent, latest: document.querySelectorAll('#latest-articles > li').length }));
-        if (r.count !== '14' || r.latest !== 3) fail(`${at}: the key figures or the latest articles did not render (${r.count}, ${r.latest})`);
+        if (r.count !== '16' || r.latest !== 3) fail(`${at}: the key figures or the latest articles did not render (${r.count}, ${r.latest})`);
       }
     }, { widths: [[320, 720], [375, 812], [768, 1024], [1280, 720], [1920, 1080]], themes: ['light', 'dark'] });
   },
@@ -195,7 +195,7 @@ const gates = {
       if (!icon) fail(`${d.name}: no page icon named in ${dir}/favicon.svg`);
       return { name: d.name, group: d.group || 'functional', icon: RENAMED[icon] || icon, code: d.code };
     });
-    if (data.length !== 14) fail(`data/prototypes.js holds ${data.length} cards, not 14`);
+    if (data.length !== 16) fail(`data/prototypes.js holds ${data.length} cards, not 16`);
     await withPages(async ({ page, p }) => {
       if (p !== 'prototypes.html') return;
       const got = await page.evaluate(() => [...document.querySelectorAll('section.site-group')].map((s) => ({
@@ -216,9 +216,9 @@ const gates = {
           if (c.code.length !== 1 || c.code[0] !== e.code) fail(`${c.name}: Source code link ${c.code}`);
         });
       }
-      if (got.reduce((n, g) => n + g.cards.length, 0) !== 14) fail('prototypes page does not show 14 cards');
+      if (got.reduce((n, g) => n + g.cards.length, 0) !== 16) fail('prototypes page does not show 16 cards');
       const fn = got.find((g) => g.id === 'functional'); const me = got.find((g) => g.id === 'methodological');
-      if (!fn || fn.cards.length !== 10 || !me || me.cards.length !== 4) fail('not 10 functional and 4 methodological cards');
+      if (!fn || fn.cards.length !== 12 || !me || me.cards.length !== 4) fail('not 12 functional and 4 methodological cards');
     });
     await withPages(async ({ page, p }) => {
       if (p !== 'index.html') return;
@@ -330,7 +330,7 @@ const gates = {
     const pBase = loadData(git(`show ${BASE}:data/prototypes.js`), 'PROTOTYPES');
     const ICONS = { Navigator: ['globe-hex', 'globe'], 'Sovereignty Assessment': ['honeycomb', 'grid'] };
     // Cards added since the rebuild, each by its own pull request; every other card stays as it was.
-    const ADDED = ['Reefer Watch'];
+    const ADDED = ['Reefer Watch', 'Feinplaner', 'Fplo Lotse'];
     const added = pNow.filter((c) => !pBase.some((b) => b.name === c.name)).map((c) => c.name);
     if (JSON.stringify(added) !== JSON.stringify(ADDED)) fail(`cards added: ${added}, expected: ${ADDED}`);
     if (pNow.length !== pBase.length + ADDED.length) fail('the number of prototype cards changed');
